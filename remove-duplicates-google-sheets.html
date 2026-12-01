@@ -54,6 +54,7 @@
 <h3>UNIQUE with blank rows</h3>
 <p>If you use a range that runs past your data, such as =UNIQUE(A2:A100), the output includes an extra blank row for the empty cells. Filter the blanks out first:</p>
 <pre><code>=UNIQUE(FILTER(A2:A100,A2:A100&lt;&gt;&quot;&quot;))</code></pre>
+<p>More UNIQUE examples, including unique values from several columns in one list, are at <a href="/unique-function-google-sheets">UNIQUE in Google Sheets: Unique Values from Multiple Columns, Sorted, No Blanks</a></p>
 <h2>Way 3: flag with COUNTIF, then filter</h2>
 <p>In B2, filled down to B7:</p>
 <pre><code>=COUNTIF($A$2:A2,A2)</code></pre>

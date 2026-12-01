@@ -58,7 +58,7 @@
 <pre><code>=UNIQUE(A2:C6)</code></pre>
 <p>To compare only Name and Email, give it just those two columns:</p>
 <pre><code>=UNIQUE(A2:B6)</code></pre>
-<p>The result spills into new cells and your original data stays untouched. It only returns the columns you pass in, so you lose City in the second version. If you need City back, use Method 4.</p>
+<p>The result spills into new cells and your original data stays untouched. It only returns the columns you pass in, so you lose City in the second version. If you need City back, use Method 4. For sorting, skipping blanks and the optional arguments, see our UNIQUE function guide: <a href="/unique-function-google-sheets">UNIQUE in Google Sheets: Unique Values from Multiple Columns, Sorted, No Blanks</a></p>
 <h2>Method 3: a key column for case and spaces</h2>
 <p>When the same person is typed slightly differently, build a combined key that is trimmed and lower-cased. In D2:</p>
 <pre><code>=LOWER(TRIM(A2))&amp;&quot;|&quot;&amp;LOWER(TRIM(B2))</code></pre>

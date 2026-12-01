@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UNIQUE Function in Google Sheets: Multiple Columns, Sorted | Snakbacks</title>
-<meta name="description" content="UNIQUE returns the distinct rows from a range and leaves the original data untouched. This page covers the basics, unique rows across several columns, the...">
+<title>UNIQUE in Google Sheets: Unique Values from Multiple Columns, Sorted, No Blanks | Snakbacks</title>
+<meta name="description" content="To get unique values from a column in Google Sheets, type =UNIQUE(A2:A100). To get unique values from multiple columns as one list, stack the columns...">
 <link rel="canonical" href="https://www.snakbacks.com/unique-function-google-sheets">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1a5fa0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Snakbacks">
-<meta property="og:title" content="UNIQUE Function in Google Sheets: Multiple Columns, Sorted | Snakbacks">
-<meta property="og:description" content="UNIQUE returns the distinct rows from a range and leaves the original data untouched. This page covers the basics, unique rows across several columns, the...">
+<meta property="og:title" content="UNIQUE in Google Sheets: Unique Values from Multiple Columns, Sorted, No Blanks | Snakbacks">
+<meta property="og:description" content="To get unique values from a column in Google Sheets, type =UNIQUE(A2:A100). To get unique values from multiple columns as one list, stack the columns...">
 <meta property="og:url" content="https://www.snakbacks.com/unique-function-google-sheets">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"UNIQUE Function in Google Sheets: Multiple Columns, Sorted","author":{"@type":"Organization","name":"Snakbacks"},"publisher":{"@type":"Organization","name":"Snakbacks"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"UNIQUE in Google Sheets: Unique Values from Multiple Columns, Sorted, No Blanks","author":{"@type":"Organization","name":"Snakbacks"},"publisher":{"@type":"Organization","name":"Snakbacks"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,13 +33,13 @@
 <main id="main">
 <div class="wrap"><article class="page-head prose">
 <p class="crumbs"><a href="/">Home</a> / <a href="/guides">Guides</a> / <a href="/guides#duplicates">Duplicates</a></p>
-<h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">UNIQUE Function in Google Sheets: Multiple Columns, Sorted</h1>
+<h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">UNIQUE in Google Sheets: Unique Values from Multiple Columns, Sorted, No Blanks</h1>
 <p class="ailine">Written with AI assistance; tested in a real Google Sheet.</p>
 <aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
 <p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
 <p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
 <p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
-<p>UNIQUE returns the distinct rows from a range and leaves the original data untouched. This page covers the basics, unique rows across several columns, the optional arguments, sorting, ignoring blanks, counting unique values, and the case-sensitivity detail that surprises people.</p>
+<p>To get unique values from a column in Google Sheets, type =UNIQUE(A2:A100). To get unique values from multiple columns as one list, stack the columns first: =UNIQUE(TOCOL(A2:B100,1)), where the 1 also drops blank cells. To get unique rows, where every column has to match, give UNIQUE the whole block: =UNIQUE(A2:B100). The original data stays untouched. Below: worked examples of each, the optional arguments, sorting, ignoring blanks, unique values with a condition, counting, and the case-sensitivity detail that surprises people.</p>
 <h2>The sample data</h2>
 <p>Row 1 holds headers. A2:B7 (customer, region):</p>
 <ul><li>Acme, East</li><li>Globex, West</li><li>Acme, East</li><li>Initech, East</li><li>Globex, North</li><li>acme, East</li></ul>
@@ -50,6 +50,14 @@
 <p>Give UNIQUE a range with several columns and it treats each whole row as the unit:</p>
 <pre><code>=UNIQUE(A2:B7)</code></pre>
 <p>This returns Acme East, Globex West, Initech East, Globex North, acme East. Acme East appears once because both columns match in rows 2 and 4. Globex appears twice because the regions differ. To get distinct values from each column separately, use one UNIQUE per column.</p>
+<h2>Unique values from multiple columns in one list</h2>
+<p>Sometimes you want every distinct value that appears anywhere in several columns, as a single list. TOCOL turns the block into one column first, and UNIQUE does the rest:</p>
+<pre><code>=UNIQUE(TOCOL(A2:B7,1))</code></pre>
+<p>This returns Acme, East, Globex, West, Initech, North, acme. TOCOL reads row by row, so values appear in the order they are met across each row. To read one column after another instead, add TRUE as the third argument:</p>
+<pre><code>=UNIQUE(TOCOL(A2:B100,1,TRUE))</code></pre>
+<p>This returns Acme, Globex, Initech, acme, East, West, North. The 1 in the middle tells TOCOL to skip blank cells, so a range that runs past your data, like A2:B100, adds no empty row. Sorted:</p>
+<pre><code>=SORT(UNIQUE(TOCOL(A2:B100,1)))</code></pre>
+<p>You may also see the array form =UNIQUE({A2:A7;B2:B7}), which stacks the columns with a semicolon. It gives the same result on exact ranges, but with open ranges such as A2:A100 it keeps an empty row between the stacked columns, so the TOCOL version is easier.</p>
 <h2>The optional arguments</h2>
 <p>The full form is UNIQUE(range, [by_column], [exactly_once]). by_column set to TRUE compares columns instead of rows, which is rarely needed. exactly_once set to TRUE returns only values that appear a single time in the data, dropping anything repeated:</p>
 <pre><code>=UNIQUE(A2:A7,FALSE,TRUE)</code></pre>
@@ -63,9 +71,14 @@
 <pre><code>=UNIQUE(FILTER(A2:A100,A2:A100&lt;&gt;&quot;&quot;))</code></pre>
 <p>This returns the four values only. Sorted too:</p>
 <pre><code>=SORT(UNIQUE(FILTER(A2:A100,A2:A100&lt;&gt;&quot;&quot;)))</code></pre>
+<p>A shorter way to drop blanks is TOCOL with 1 as the second argument: =UNIQUE(TOCOL(A2:A100,1)) also returns Acme, Globex, Initech, acme.</p>
+<h2>Unique values with a condition</h2>
+<p>To list the distinct values that meet a condition, FILTER the rows first and then take UNIQUE. Customers in the East region:</p>
+<pre><code>=UNIQUE(FILTER(A2:A7,B2:B7=&quot;East&quot;))</code></pre>
+<p>This returns Acme, Initech, acme.</p>
 <h2>Counting unique values</h2>
 <pre><code>=COUNTUNIQUE(A2:A7)</code></pre>
-<p>This returns 4. With blanks in the range, COUNTUNIQUE ignores empty cells, so it does not need FILTER. Careful with two columns: =COUNTUNIQUE(A2:B7) returns 7, because it counts distinct cell values (Acme, East, Globex, West, Initech, North, acme), not rows. To count unique rows, use =ROWS(UNIQUE(A2:B7)), which returns 5.</p>
+<p>This returns 4. With blanks in the range, COUNTUNIQUE ignores empty cells, so it does not need FILTER. Careful with two columns: =COUNTUNIQUE(A2:B7) returns 7, because it counts distinct cell values (Acme, East, Globex, West, Initech, North, acme), not rows. To count unique rows, use =ROWS(UNIQUE(A2:B7)), which returns 5. =COUNTUNIQUE(TOCOL(A2:B100,1)) also returns 7, matching the one-list version above.</p>
 <h2>Case sensitivity</h2>
 <p>UNIQUE and COUNTUNIQUE are case-sensitive, so &quot;acme&quot; and &quot;Acme&quot; count as different values, which is why the sample returns four names rather than three. To treat them as one, lower-case the range first:</p>
 <pre><code>=UNIQUE(ARRAYFORMULA(LOWER(A2:A7)))</code></pre>
@@ -78,6 +91,13 @@
 <p>This gives Acme 3, Globex 2, Initech 1, acme 3. COUNTIF ignores case, so &quot;acme&quot; is counted along with &quot;Acme&quot;, which makes the counts higher than the list suggests. To avoid the mismatch, use the lower-cased unique list from the previous section so each name appears once with the right total. More ways to count repeats are at <a href="/count-duplicates-google-sheets">How to Count Duplicates in Google Sheets (COUNTIF, QUERY)</a></p>
 <h2>Where UNIQUE stops</h2>
 <p>UNIQUE only matches identical values. &quot;Acme Pty Ltd&quot; and &quot;ACME Pty. Ltd&quot; are different to it, as are typos and reworded names. Cleaning with TRIM and LOWER helps with spacing and case. Punctuation and spelling variants need similarity matching, not formulas.</p>
+<h2>Common questions</h2>
+<h3>How do I get unique values from multiple columns in Google Sheets?</h3>
+<p>It depends on what you want back. For one list of every distinct value across the columns, use =UNIQUE(TOCOL(A2:B100,1)). For distinct rows, where a row only counts as a repeat when every column matches, use =UNIQUE(A2:B100).</p>
+<h3>How do I make UNIQUE ignore blank cells?</h3>
+<p>Wrap the range in TOCOL with 1 as the second argument, =UNIQUE(TOCOL(A2:A100,1)), or filter the blanks out first, =UNIQUE(FILTER(A2:A100,A2:A100&lt;&gt;&quot;&quot;)). Both return only the filled values.</p>
+<h3>How do I filter unique values in Google Sheets?</h3>
+<p>Combine FILTER and UNIQUE. FILTER picks the rows that meet your condition and UNIQUE removes the repeats: =UNIQUE(FILTER(A2:A7,B2:B7=&quot;East&quot;)). To remove duplicates from the sheet itself rather than build a list, see <a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></p>
 <h2>When an add-on or script pack helps</h2>
 <p>Disclosure: Snakbacks, the publisher of this site, sells a paid script pack and makes two free add-ons for Google Sheets.</p>
 <p>Everything above needs nothing but Google Sheets. For near-duplicates that UNIQUE keeps separate, the Data Cleanup Kit for Google Sheets (US$15, no add-on install): <a href="https://snakback.gumroad.com/l/data-cleanup-kit">snakback.gumroad.com/l/data-cleanup-kit</a> groups them with FUZZYDUPES, and adds ready-made tabs for merging and summing, keeping the latest row, comparing lists, splitting names and cleaning text.</p>
