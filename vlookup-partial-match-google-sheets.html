@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VLOOKUP Partial Match in Google Sheets (Wildcards, Contains) | Snakbacks</title>
-<meta name="description" content="VLOOKUP normally needs the whole cell to match. If you search for &quot;Acme&quot; and the list says &quot;Acme Pty Ltd&quot;, you get #N/A. To do a partial match,...">
+<title>Partial Match in Google Sheets: VLOOKUP, XLOOKUP and Contains (Wildcards) | Snakbacks</title>
+<meta name="description" content="To do a partial match in Google Sheets, put an asterisk on each side of the search text and look it up in exact-match mode:...">
 <link rel="canonical" href="https://www.snakbacks.com/vlookup-partial-match-google-sheets">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1a5fa0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Snakbacks">
-<meta property="og:title" content="VLOOKUP Partial Match in Google Sheets (Wildcards, Contains) | Snakbacks">
-<meta property="og:description" content="VLOOKUP normally needs the whole cell to match. If you search for &quot;Acme&quot; and the list says &quot;Acme Pty Ltd&quot;, you get #N/A. To do a partial match,...">
+<meta property="og:title" content="Partial Match in Google Sheets: VLOOKUP, XLOOKUP and Contains (Wildcards) | Snakbacks">
+<meta property="og:description" content="To do a partial match in Google Sheets, put an asterisk on each side of the search text and look it up in exact-match mode:...">
 <meta property="og:url" content="https://www.snakbacks.com/vlookup-partial-match-google-sheets">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"VLOOKUP Partial Match in Google Sheets (Wildcards, Contains)","author":{"@type":"Organization","name":"Snakbacks"},"publisher":{"@type":"Organization","name":"Snakbacks"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Partial Match in Google Sheets: VLOOKUP, XLOOKUP and Contains (Wildcards)","author":{"@type":"Organization","name":"Snakbacks"},"publisher":{"@type":"Organization","name":"Snakbacks"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,13 +33,14 @@
 <main id="main">
 <div class="wrap"><article class="page-head prose">
 <p class="crumbs"><a href="/">Home</a> / <a href="/guides">Guides</a> / <a href="/guides#lookups">Lookups and matching</a></p>
-<h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">VLOOKUP Partial Match in Google Sheets (Wildcards, Contains)</h1>
+<h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">Partial Match in Google Sheets: VLOOKUP, XLOOKUP and Contains (Wildcards)</h1>
 <p class="ailine">Written with AI assistance; tested in a real Google Sheet.</p>
 <aside class="callout" aria-label="Free add-on"><img src="/assets/fuzzy-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
 <p><span class="t">Fuzzy Match</span> <span class="tag">Free add-on</span></p>
 <p>Match messy text to a clean list despite typos, case, punctuation or word order, with the formulas FUZZYMATCH, FUZZYLOOKUP and FUZZYSCORE.</p>
 <p><a href="/fuzzy-match">About Fuzzy Match</a> &middot; <a href="https://workspace.google.com/marketplace/app/fuzzy_match_fuzzy_vlookup_for_google_she/250583114112">Get it on the Marketplace</a> &middot; <a href="/fuzzy-match-tool">Try it online, free</a></p></div></aside>
-<p>VLOOKUP normally needs the whole cell to match. If you search for &quot;Acme&quot; and the list says &quot;Acme Pty Ltd&quot;, you get #N/A. To do a partial match, &quot;contains&quot;, starts-with or ends-with lookup, you add wildcards. This page shows the formulas, and where partial matching stops working.</p>
+<p>To do a partial match in Google Sheets, put an asterisk on each side of the search text and look it up in exact-match mode: =VLOOKUP(&quot;*&quot;&amp;A2&amp;&quot;*&quot;,D2:E100,2,FALSE) finds &quot;Acme Pty Ltd&quot; when A2 says &quot;acme&quot;. To simply test whether a cell contains some text, use =ISNUMBER(SEARCH(&quot;acme&quot;,D2)), which returns TRUE or FALSE. Both ignore case.</p>
+<p>Without wildcards, VLOOKUP needs the whole cell to match, so searching for &quot;Acme&quot; in a list that says &quot;Acme Pty Ltd&quot; gives #N/A. This page shows the lookup formulas (contains, starts with, ends with), how to test, count and filter partial matches, and where partial matching stops working.</p>
 <h2>The sample data</h2>
 <p>Master list, D2:E5 (name, ID):</p>
 <ul><li>Initech, 101</li><li>Umbrella Corp, 102</li><li>Acme Pty Ltd, 103</li><li>Globex Corporation, 104</li></ul>
@@ -62,6 +63,20 @@
 <p>XLOOKUP does the same thing with a clearer layout. The final argument, 2, switches on wildcard matching:</p>
 <pre><code>=IF(A2=&quot;&quot;,&quot;&quot;,XLOOKUP(&quot;*&quot;&amp;A2&amp;&quot;*&quot;,$D$2:$D$100,$E$2:$E$100,&quot;&quot;,2))</code></pre>
 <p>Same results as Method 1. The fourth argument, &quot;&quot;, is what you get when nothing matches, so no IFERROR is needed.</p>
+<p>INDEX MATCH accepts the same wildcards, because MATCH with 0 as the last argument is also an exact-match lookup:</p>
+<pre><code>=IFERROR(INDEX($E$2:$E$5,MATCH(&quot;*&quot;&amp;A2&amp;&quot;*&quot;,$D$2:$D$5,0)),&quot;&quot;)</code></pre>
+<p>With A2 = acme this gives 103, and with Wayne it gives a blank.</p>
+<h2>Check, count or filter partial matches</h2>
+<p>Sometimes you do not need a lookup at all, only a yes or no, a count, or a list.</p>
+<p>Does a cell contain some text? SEARCH returns a position when it finds the text and an error when it does not, so ISNUMBER turns that into TRUE or FALSE:</p>
+<pre><code>=ISNUMBER(SEARCH(&quot;acme&quot;,D4))</code></pre>
+<p>This gives TRUE for Acme Pty Ltd, and =ISNUMBER(SEARCH(&quot;wayne&quot;,D2)) gives FALSE for Initech. SEARCH ignores case; use FIND instead if case matters. REGEXMATCH does the same test with a pattern, and (?i) makes it ignore case: =REGEXMATCH(D5,&quot;(?i)corp&quot;) gives TRUE for Globex Corporation.</p>
+<p>How many cells contain the text? COUNTIF accepts wildcards directly:</p>
+<pre><code>=COUNTIF(D2:D5,&quot;*corp*&quot;)</code></pre>
+<p>This gives 2 (Umbrella Corp and Globex Corporation). To count a typed value, join the stars on: =COUNTIF(D2:D5,&quot;*&quot;&amp;A5&amp;&quot;*&quot;) with A5 = Corp also gives 2.</p>
+<p>Every row that contains the text, not just the first? VLOOKUP and XLOOKUP stop at the first hit. FILTER returns all of them:</p>
+<pre><code>=FILTER(D2:E5,ISNUMBER(SEARCH(&quot;corp&quot;,D2:D5)))</code></pre>
+<p>This spills two rows: Umbrella Corp 102 and Globex Corporation 104. Leave the cells below and to the right empty, because FILTER fills them.</p>
 <h2>Method 4: the reverse case, your cell is the longer text</h2>
 <p>Sometimes the cell holds a long string, such as &quot;Invoice Acme Pty Ltd Sydney&quot;, and the master list holds the short name. Wildcards cannot help here, because the wildcard goes on the lookup value, not on the list. Use SEARCH instead, which tests whether each list item appears inside your text:</p>
 <pre><code>=IF(A2=&quot;&quot;,&quot;&quot;,IFERROR(INDEX(FILTER($E$2:$E$5,ISNUMBER(SEARCH($D$2:$D$5,A2))),1),&quot;&quot;))</code></pre>
@@ -73,6 +88,8 @@
 <p>Suppose the list has &quot;AxB Ltd&quot; (201) and &quot;A*B Ltd&quot; (202). Searching for A*B without the escape matches AxB Ltd first and returns 201. With the escape it returns 202.</p>
 <h2>Limits of partial matching</h2>
 <ul><li>Wildcards match text cells. A lookup column of true numbers (101, 102) will not match &quot;*10*&quot;. Convert it with a helper column such as =TEXT(D2,&quot;0&quot;).</li><li>Partial matching returns only the first hit, in sheet order. Short search terms like &quot;Corp&quot; give risky results. Sort or lengthen your terms if that matters.</li><li>It cannot handle typos, different word order or abbreviations. &quot;Inytech&quot; does not contain &quot;Initech&quot;, and &quot;Corp Umbrella&quot; does not contain &quot;Umbrella Corp&quot;. Wildcards only handle the case where one string is literally inside the other.</li><li>Extra spaces and punctuation break matches. Run Data &gt; Data cleanup &gt; Trim whitespace first.</li></ul>
+<h2>Common questions</h2>
+<p>How do I do a partial match in Google Sheets? For a lookup, wrap the search value in asterisks and use exact-match mode: =VLOOKUP(&quot;*&quot;&amp;A2&amp;&quot;*&quot;,D2:E100,2,FALSE), or XLOOKUP with 2 as the match mode. For a TRUE or FALSE test, use =ISNUMBER(SEARCH(text,cell)). To count matching cells, use COUNTIF with &quot;*text*&quot;, and to list every matching row, use FILTER with ISNUMBER(SEARCH(...)). All of these ignore case. If the list holds the short name and your cell holds the long text, use the SEARCH formula in Method 4.</p>
 <h2>When an add-on or script pack helps</h2>
 <p>Disclosure: Snakbacks, the publisher of this site, sells a paid script pack and makes two free add-ons for Google Sheets.</p>
 <p>If your problem is typos, word order or punctuation rather than &quot;one string inside another&quot;, the formulas above will not find the match. Fuzzy Match Template for Google Sheets (US$9, no add-on install): <a href="https://snakback.gumroad.com/l/fuzzy-formulas">snakback.gumroad.com/l/fuzzy-formulas</a>. It adds FUZZYLOOKUP(values, lookup, return_range, [threshold]), a fuzzy XLOOKUP, and FUZZYMATCH and FUZZYSCORE. You paste the functions into your sheet once, or copy a template sheet, so it works where a Workspace admin blocks add-ons. You own the code and it runs only inside your sheet. There is a 30-day refund if it does not work for you. For a one-off lookup with clean data, the free wildcard formulas above are enough and you do not need to buy anything.</p>

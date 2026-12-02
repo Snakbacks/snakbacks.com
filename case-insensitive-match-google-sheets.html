@@ -76,6 +76,7 @@
 <p>The same thinking applies to Data &gt; Data cleanup &gt; Remove duplicates. Try it on a copy of three differently capitalised rows before trusting it on real data.</p>
 <h2>Forcing case-insensitive behaviour</h2>
 <ul><li>For FIND, use SEARCH, or wrap both sides: =FIND(LOWER(&quot;ab&quot;),LOWER(A2)).</li><li>For EXACT, wrap both sides: =EXACT(LOWER(A2),LOWER(B2)) returns TRUE for &quot;Abc&quot; and &quot;aBC&quot;.</li><li>For REGEXMATCH, start the pattern with (?i).</li></ul>
+<p>Wildcard lookups (&quot;contains&quot; matches with *) ignore case too. Partial matching with VLOOKUP, XLOOKUP, COUNTIF and SEARCH is covered here: <a href="/vlookup-partial-match-google-sheets">Partial Match in Google Sheets: VLOOKUP, XLOOKUP and Contains (Wildcards)</a></p>
 <h2>Common traps</h2>
 <ul><li>Matching &quot;abc&quot; with trailing spaces fails in both modes. Use TRIM first.</li><li>Extra spaces inside a value (&quot;ab  c&quot;) also break matches in both modes, so clean the data before comparing.</li><li>Case-sensitive formulas test every row of the list, so on very large ranges apply them only to the column you need.</li></ul>
 <h2>When an add-on or script pack helps</h2>
@@ -87,7 +88,7 @@
 <p><span class="t">Fuzzy Match</span> <span class="tag">Free add-on</span></p>
 <p>Match messy text to a clean list despite typos, case, punctuation or word order, with the formulas FUZZYMATCH, FUZZYLOOKUP and FUZZYSCORE.</p>
 <p><a href="/fuzzy-match">About Fuzzy Match</a> &middot; <a href="https://workspace.google.com/marketplace/app/fuzzy_match_fuzzy_vlookup_for_google_she/250583114112">Get it on the Marketplace</a> &middot; <a href="/fuzzy-match-tool">Try it online, free</a></p></div></aside>
-<div class="related"><h2 style="font-size:1.2rem;margin-top:0">More lookups and matching guides</h2><ul class="guide-list"><li><a href="/vlookup-na-error-google-sheets">VLOOKUP Returns #N/A in Google Sheets: Causes and Fixes</a></li><li><a href="/vlookup-partial-match-google-sheets">VLOOKUP Partial Match in Google Sheets (Wildcards, Contains)</a></li><li><a href="/xlookup-google-sheets">XLOOKUP in Google Sheets: Syntax, Wildcards and Examples</a></li><li><a href="/index-match-google-sheets">INDEX MATCH in Google Sheets: Syntax, Examples, vs VLOOKUP</a></li></ul><p><a href="/guides">All guides</a></p></div>
+<div class="related"><h2 style="font-size:1.2rem;margin-top:0">More lookups and matching guides</h2><ul class="guide-list"><li><a href="/vlookup-na-error-google-sheets">VLOOKUP Returns #N/A in Google Sheets: Causes and Fixes</a></li><li><a href="/vlookup-partial-match-google-sheets">Partial Match in Google Sheets: VLOOKUP, XLOOKUP and Contains (Wildcards)</a></li><li><a href="/xlookup-google-sheets">XLOOKUP in Google Sheets: Syntax, Wildcards and Examples</a></li><li><a href="/index-match-google-sheets">INDEX MATCH in Google Sheets: Syntax, Examples, vs VLOOKUP</a></li></ul><p><a href="/guides">All guides</a></p></div>
 </article></div>
 </main>
 <footer class="site-foot"><div class="wrap">

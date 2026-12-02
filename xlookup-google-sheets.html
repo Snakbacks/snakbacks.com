@@ -62,7 +62,7 @@
 <h2>Wildcard match (match_mode 2)</h2>
 <p>Wildcards only work when match_mode is 2. Use * for any run of characters, ? for one character, and ~ before a * or ? to find it literally.</p>
 <pre><code>=XLOOKUP(&quot;*Corp*&quot;,$D$2:$D$5,$E$2:$E$5,&quot;Not found&quot;,2)</code></pre>
-<p>This returns 102 (Umbrella Corp), the first match. Both Umbrella Corp and Globex Corporation contain &quot;Corp&quot;, so XLOOKUP returns the first row it finds. To match a typed cell, join the wildcards on: &quot;*&quot;&amp;A2&amp;&quot;*&quot;. Without the 2, the stars are treated as ordinary characters and nothing matches. The VLOOKUP version is here: <a href="/vlookup-partial-match-google-sheets">VLOOKUP Partial Match in Google Sheets (Wildcards, Contains)</a></p>
+<p>This returns 102 (Umbrella Corp), the first match. Both Umbrella Corp and Globex Corporation contain &quot;Corp&quot;, so XLOOKUP returns the first row it finds. To match a typed cell, join the wildcards on: &quot;*&quot;&amp;A2&amp;&quot;*&quot;. Without the 2, the stars are treated as ordinary characters and nothing matches. The VLOOKUP version is here: <a href="/vlookup-partial-match-google-sheets">Partial Match in Google Sheets: VLOOKUP, XLOOKUP and Contains (Wildcards)</a></p>
 <h2>Last match (search_mode -1)</h2>
 <p>Take Customer in A2:A6 and Amount in C2:C6: Acme 100, Globex 50, Acme 25, Acme 10, Globex 70. To get the latest amount for a customer, search from the bottom:</p>
 <pre><code>=XLOOKUP(&quot;Acme&quot;,$A$2:$A$6,$C$2:$C$6,&quot;Not found&quot;,0,-1)</code></pre>
@@ -89,7 +89,7 @@
 <p><span class="t">Fuzzy Match</span> <span class="tag">Free add-on</span></p>
 <p>Match messy text to a clean list despite typos, case, punctuation or word order, with the formulas FUZZYMATCH, FUZZYLOOKUP and FUZZYSCORE.</p>
 <p><a href="/fuzzy-match">About Fuzzy Match</a> &middot; <a href="https://workspace.google.com/marketplace/app/fuzzy_match_fuzzy_vlookup_for_google_she/250583114112">Get it on the Marketplace</a> &middot; <a href="/fuzzy-match-tool">Try it online, free</a></p></div></aside>
-<div class="related"><h2 style="font-size:1.2rem;margin-top:0">More lookups and matching guides</h2><ul class="guide-list"><li><a href="/vlookup-na-error-google-sheets">VLOOKUP Returns #N/A in Google Sheets: Causes and Fixes</a></li><li><a href="/vlookup-partial-match-google-sheets">VLOOKUP Partial Match in Google Sheets (Wildcards, Contains)</a></li><li><a href="/index-match-google-sheets">INDEX MATCH in Google Sheets: Syntax, Examples, vs VLOOKUP</a></li><li><a href="/case-insensitive-match-google-sheets">Case-Sensitive and Case-Insensitive Match in Google Sheets</a></li></ul><p><a href="/guides">All guides</a></p></div>
+<div class="related"><h2 style="font-size:1.2rem;margin-top:0">More lookups and matching guides</h2><ul class="guide-list"><li><a href="/vlookup-na-error-google-sheets">VLOOKUP Returns #N/A in Google Sheets: Causes and Fixes</a></li><li><a href="/vlookup-partial-match-google-sheets">Partial Match in Google Sheets: VLOOKUP, XLOOKUP and Contains (Wildcards)</a></li><li><a href="/index-match-google-sheets">INDEX MATCH in Google Sheets: Syntax, Examples, vs VLOOKUP</a></li><li><a href="/case-insensitive-match-google-sheets">Case-Sensitive and Case-Insensitive Match in Google Sheets</a></li></ul><p><a href="/guides">All guides</a></p></div>
 </article></div>
 </main>
 <footer class="site-foot"><div class="wrap">
