@@ -47,7 +47,7 @@
 <h2>Flag each item in column A</h2>
 <p>In C2, fill down:</p>
 <pre><code>=IF(A2=&quot;&quot;,&quot;&quot;,IF(COUNTIF($B$2:$B$100,A2)&gt;0,&quot;In both&quot;,&quot;Only in A&quot;))</code></pre>
-<p>COUNTIF counts how many times the value in A2 appears in column B. If the count is more than zero, it exists in both. The empty-cell check stops blank rows from being labelled.</p>
+<p>COUNTIF counts how many times the value in A2 appears in column B. If the count is more than zero, it exists in both. The empty-cell check stops blank rows from being labelled. To count repeats inside a single column instead, see <a href="/count-duplicates-google-sheets">How to Count Duplicates in Google Sheets (COUNTIF, COUNTUNIQUE, QUERY)</a></p>
 <p>Result on the sample: Apple is Only in A, Banana is In both, Cherry is Only in A, Date is In both, Elderberry is Only in A.</p>
 <h3>The MATCH version</h3>
 <p>MATCH does the same job and some people find it easier to read:</p>

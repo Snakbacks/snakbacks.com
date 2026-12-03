@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How to Count Duplicates in Google Sheets (COUNTIF, QUERY) | Snakbacks</title>
-<meta name="description" content="&quot;Count duplicates&quot; can mean four different things in Google Sheets: how many times each value appears, how many rows are repeats, how many different...">
+<title>How to Count Duplicates in Google Sheets (COUNTIF, COUNTUNIQUE, QUERY) | Snakbacks</title>
+<meta name="description" content="To count duplicates in Google Sheets, put =COUNTIF($A$2:$A$100,A2) next to the first value and fill down. Each row then shows how many times its value...">
 <link rel="canonical" href="https://www.snakbacks.com/count-duplicates-google-sheets">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1a5fa0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Snakbacks">
-<meta property="og:title" content="How to Count Duplicates in Google Sheets (COUNTIF, QUERY) | Snakbacks">
-<meta property="og:description" content="&quot;Count duplicates&quot; can mean four different things in Google Sheets: how many times each value appears, how many rows are repeats, how many different...">
+<meta property="og:title" content="How to Count Duplicates in Google Sheets (COUNTIF, COUNTUNIQUE, QUERY) | Snakbacks">
+<meta property="og:description" content="To count duplicates in Google Sheets, put =COUNTIF($A$2:$A$100,A2) next to the first value and fill down. Each row then shows how many times its value...">
 <meta property="og:url" content="https://www.snakbacks.com/count-duplicates-google-sheets">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Count Duplicates in Google Sheets (COUNTIF, QUERY)","author":{"@type":"Organization","name":"Snakbacks"},"publisher":{"@type":"Organization","name":"Snakbacks"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Count Duplicates in Google Sheets (COUNTIF, COUNTUNIQUE, QUERY)","author":{"@type":"Organization","name":"Snakbacks"},"publisher":{"@type":"Organization","name":"Snakbacks"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,12 +33,13 @@
 <main id="main">
 <div class="wrap"><article class="page-head prose">
 <p class="crumbs"><a href="/">Home</a> / <a href="/guides">Guides</a> / <a href="/guides#duplicates">Duplicates</a></p>
-<h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">How to Count Duplicates in Google Sheets (COUNTIF, QUERY)</h1>
+<h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">How to Count Duplicates in Google Sheets (COUNTIF, COUNTUNIQUE, QUERY)</h1>
 <p class="ailine">Written with AI assistance; tested in a real Google Sheet.</p>
 <aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
 <p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
 <p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
 <p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<p>To count duplicates in Google Sheets, put =COUNTIF($A$2:$A$100,A2) next to the first value and fill down. Each row then shows how many times its value appears, and anything above 1 is a duplicate. For a single total, =COUNTA(A2:A7)-COUNTUNIQUE(A2:A7) gives the number of extra copies, the rows you would delete to keep one of each.</p>
 <p>&quot;Count duplicates&quot; can mean four different things in Google Sheets: how many times each value appears, how many rows are repeats, how many different values there are, or a full frequency table. This page gives a formula for each, then the versions for several columns.</p>
 <h2>The sample data</h2>
 <p>Header in row 1, items in A2:A7: Apple, Banana, Apple, Cherry, Banana, Date. COUNTIF ignores case, so &quot;apple&quot; would be counted as &quot;Apple&quot;.</p>
@@ -98,6 +99,8 @@
 <p>Counting one value anywhere in a block works with a two-column range: =COUNTIF(A2:B5,&quot;Priya&quot;) gives 3. Be careful with COUNTUNIQUE on two columns. It counts different cell values across both columns (here 5: Priya, Sydney, Tom, Perth, Melbourne), not different rows. Use the COUNTIFS version above for rows.</p>
 <h2>Why a count looks wrong</h2>
 <ul><li>Extra spaces. &quot;Date &quot; and &quot;Date&quot; are different. Use Data &gt; Data cleanup &gt; Trim whitespace first.</li><li>Numbers stored as text. &quot;1001&quot; typed as text does not match the number 1001.</li><li>Case. COUNTIF treats Apple and apple as the same. If you need them separate, use SUMPRODUCT(--EXACT(range,A2)).</li><li>A range that stops too early. If your data goes past row 100, widen it.</li><li>Spelling differences. &quot;Jon Smith&quot; and &quot;John Smith&quot; are different values, so these formulas count them separately.</li></ul>
+<h2>Common questions</h2>
+<p>How do I count duplicates in Google Sheets? It depends on the number you want. For how many times each value appears, fill =IF(A2=&quot;&quot;,&quot;&quot;,COUNTIF($A$2:$A$100,A2)) down a helper column. For the number of extra copies, use =COUNTA(A2:A7)-COUNTUNIQUE(A2:A7). For the number of rows that have a twin, first copies included, use =SUMPRODUCT(--(COUNTIF(A2:A7,A2:A7)&gt;1)). On the sample above these give 2 for Apple, 2 extra copies, and 4 rows. To colour the repeats instead of counting them, see <a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a></p>
 <h2>When an add-on or script pack helps</h2>
 <p>Disclosure: Snakbacks, the publisher of this site, sells a paid script pack and makes two free add-ons for Google Sheets.</p>
 <p>Counting needs exact matches, and the formulas above are all most people need. If your list has the same name spelled several ways, Fuzzy Match Template for Google Sheets (US$9, no add-on install): <a href="https://snakback.gumroad.com/l/fuzzy-formulas">snakback.gumroad.com/l/fuzzy-formulas</a> can group near-matches first, but it will not change anything for clean data.</p>

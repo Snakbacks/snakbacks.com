@@ -88,7 +88,7 @@
 <p>To list each name with how many times it appears, put the unique list in D2 and a count beside it in E2:</p>
 <pre><code>=UNIQUE(A2:A7)
 =ARRAYFORMULA(COUNTIF(A2:A7,D2:D5))</code></pre>
-<p>This gives Acme 3, Globex 2, Initech 1, acme 3. COUNTIF ignores case, so &quot;acme&quot; is counted along with &quot;Acme&quot;, which makes the counts higher than the list suggests. To avoid the mismatch, use the lower-cased unique list from the previous section so each name appears once with the right total. More ways to count repeats are at <a href="/count-duplicates-google-sheets">How to Count Duplicates in Google Sheets (COUNTIF, QUERY)</a></p>
+<p>This gives Acme 3, Globex 2, Initech 1, acme 3. COUNTIF ignores case, so &quot;acme&quot; is counted along with &quot;Acme&quot;, which makes the counts higher than the list suggests. To avoid the mismatch, use the lower-cased unique list from the previous section so each name appears once with the right total. More ways to count repeats are at <a href="/count-duplicates-google-sheets">How to Count Duplicates in Google Sheets (COUNTIF, COUNTUNIQUE, QUERY)</a></p>
 <h2>Where UNIQUE stops</h2>
 <p>UNIQUE only matches identical values. &quot;Acme Pty Ltd&quot; and &quot;ACME Pty. Ltd&quot; are different to it, as are typos and reworded names. Cleaning with TRIM and LOWER helps with spacing and case. Punctuation and spelling variants need similarity matching, not formulas.</p>
 <h2>Common questions</h2>
