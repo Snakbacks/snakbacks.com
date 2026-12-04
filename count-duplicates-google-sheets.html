@@ -61,7 +61,7 @@
 <p>Result: 4 (both Apples and both Bananas). Use the exact data range here, not A2:A100, so empty cells stay out of the count.</p>
 <h2>How many unique values</h2>
 <pre><code>=COUNTUNIQUE(A2:A7)</code></pre>
-<p>Result: 4 (Apple, Banana, Cherry, Date). Each different value counts once.</p>
+<p>Result: 4 (Apple, Banana, Cherry, Date). Each different value counts once. To count unique values only where another column meets a condition, such as unique customers in one region, see <a href="/count-unique-values-with-condition-google-sheets">Count Unique Values with a Condition in Google Sheets (COUNTUNIQUEIFS)</a></p>
 <p>Values that appear exactly once:</p>
 <pre><code>=SUMPRODUCT(--(COUNTIF(A2:A7,A2:A7)=1))</code></pre>
 <p>Result: 2 (Cherry and Date). The number of different values that repeat is then the first result minus the second:</p>

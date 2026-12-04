@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Count Unique Values with a Condition in Google Sheets (COUNTUNIQUEIFS) | Snakbacks</title>
+<meta name="description" content="To count unique values that meet a condition in Google Sheets, use COUNTUNIQUEIFS: =COUNTUNIQUEIFS(B2:B9,A2:A9,&quot;East&quot;) counts the different customers in...">
+<link rel="canonical" href="https://www.snakbacks.com/count-unique-values-with-condition-google-sheets">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1a5fa0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snakbacks">
+<meta property="og:title" content="Count Unique Values with a Condition in Google Sheets (COUNTUNIQUEIFS) | Snakbacks">
+<meta property="og:description" content="To count unique values that meet a condition in Google Sheets, use COUNTUNIQUEIFS: =COUNTUNIQUEIFS(B2:B9,A2:A9,&quot;East&quot;) counts the different customers in...">
+<meta property="og:url" content="https://www.snakbacks.com/count-unique-values-with-condition-google-sheets">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Count Unique Values with a Condition in Google Sheets (COUNTUNIQUEIFS)","author":{"@type":"Organization","name":"Snakbacks"},"publisher":{"@type":"Organization","name":"Snakbacks"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a5fa0"/><rect x="12" y="14" width="26" height="9" rx="3" fill="#fff"/><rect x="12" y="28" width="26" height="9" rx="3" fill="#fff" opacity=".7"/><rect x="12" y="42" width="26" height="9" rx="3" fill="#fff" opacity=".45"/><rect x="42" y="28" width="12" height="9" rx="3" fill="#ffcf5f"/></svg><span>Snakbacks</span></a>
+<nav aria-label="Main"><ul class="nav">
+<li><a href="/#products">Products</a></li>
+<li><a href="/guides" aria-current="page">Guides</a></li>
+<li><a href="/pro">Pro</a></li>
+<li><a href="/takeover">Takeover</a></li>
+<li><a href="/about">About</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<div class="wrap"><article class="page-head prose">
+<p class="crumbs"><a href="/">Home</a> / <a href="/guides">Guides</a> / <a href="/guides#duplicates">Duplicates</a></p>
+<h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">Count Unique Values with a Condition in Google Sheets (COUNTUNIQUEIFS)</h1>
+<p class="ailine">Written with AI assistance; tested in a real Google Sheet.</p>
+<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
+<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<p>To count unique values that meet a condition in Google Sheets, use COUNTUNIQUEIFS: =COUNTUNIQUEIFS(B2:B9,A2:A9,&quot;East&quot;) counts the different customers in column B where the region in column A is East. A customer who appears twice counts once, and blank cells are ignored. Add more range and condition pairs for more conditions, or use COUNTUNIQUE with FILTER when you need OR logic.</p>
+<p>This page covers one condition, several conditions, OR conditions, a count for every group, unique combinations of two columns, and the two traps that give wrong answers: COUNTUNIQUE on an empty FILTER returns 1, and both functions treat &quot;Acme&quot; and &quot;acme&quot; as different.</p>
+<h2>The sample data</h2>
+<p>Headers in row 1, data in A2:C9:</p>
+<ul><li>East, Acme, 100</li><li>West, Globex, 200</li><li>East, Initech, 50</li><li>East, Acme, 75</li><li>West, Globex, 120</li><li>West, Umbrella, 300</li><li>East, (blank), 40</li><li>North, Acme, 90</li></ul>
+<p>Column A is Region, B is Customer and C is Amount.</p>
+<h2>One condition</h2>
+<pre><code>=COUNTUNIQUEIFS(B2:B9,A2:A9,&quot;East&quot;)</code></pre>
+<p>Result: 2 (Acme and Initech). Acme appears twice in East but counts once, and the East row with no customer is skipped.</p>
+<p>The first argument is the range to count. After that come pairs of a range to test and the condition for it, the same as in COUNTIFS. The condition does not care about case, so &quot;east&quot; also returns 2.</p>
+<p>To take the condition from a cell, put West in J1:</p>
+<pre><code>=COUNTUNIQUEIFS(B2:B9,A2:A9,J1)</code></pre>
+<p>Result: 2 (Globex and Umbrella).</p>
+<p>Conditions work the way they do in COUNTIF. Customers outside East:</p>
+<pre><code>=COUNTUNIQUEIFS(B2:B9,A2:A9,&quot;&lt;&gt;East&quot;)</code></pre>
+<p>Result: 3 (Globex, Umbrella and Acme from North). Customers with an amount of 100 or more:</p>
+<pre><code>=COUNTUNIQUEIFS(B2:B9,C2:C9,&quot;&gt;=100&quot;)</code></pre>
+<p>Result: 3 (Acme, Globex, Umbrella). Wildcards work too: &quot;*st&quot; matches East and West, and =COUNTUNIQUEIFS(B2:B9,A2:A9,&quot;*st&quot;) returns 4.</p>
+<h2>Several conditions (AND)</h2>
+<p>Add another range and condition. Customers in East with an amount over 60:</p>
+<pre><code>=COUNTUNIQUEIFS(B2:B9,A2:A9,&quot;East&quot;,C2:C9,&quot;&gt;60&quot;)</code></pre>
+<p>Result: 1. Only Acme qualifies (100 and 75). Initech's 50 is too low.</p>
+<p>The FILTER version gives the same answer, and is easier to extend with more complex tests:</p>
+<pre><code>=COUNTUNIQUE(FILTER(B2:B9,A2:A9=&quot;East&quot;,C2:C9&gt;60))</code></pre>
+<p>Result: 1.</p>
+<h2>Either condition (OR)</h2>
+<p>COUNTUNIQUEIFS only does AND. For OR, add the tests together inside FILTER. Customers in East or North:</p>
+<pre><code>=COUNTUNIQUE(FILTER(B2:B9,(A2:A9=&quot;East&quot;)+(A2:A9=&quot;North&quot;)))</code></pre>
+<p>Result: 2 (Acme and Initech). Acme is in both regions but still counts once, which is the point of a unique count. Adding two separate COUNTUNIQUEIFS results would give 3, because it would count Acme twice.</p>
+<h2>A count for every group</h2>
+<p>To get the number of unique customers in each region, list the regions in G2 with:</p>
+<pre><code>=UNIQUE(A2:A9)</code></pre>
+<p>Then in H2, filled down:</p>
+<pre><code>=COUNTUNIQUEIFS($B$2:$B$9,$A$2:$A$9,G2)</code></pre>
+<p>Result: East 2, West 2, North 1.</p>
+<p>To do the whole column with one formula instead of filling down, put this in H2:</p>
+<pre><code>=MAP(G2:G4,LAMBDA(r,COUNTUNIQUEIFS(B2:B9,A2:A9,r)))</code></pre>
+<p>It returns the same 2, 2, 1.</p>
+<h2>Unique combinations of two columns</h2>
+<p>To count different Region and Customer pairs where the amount is over 60, join the two columns before counting:</p>
+<pre><code>=COUNTUNIQUE(FILTER(A2:A9&amp;&quot;|&quot;&amp;B2:B9,C2:C9&gt;60))</code></pre>
+<p>Result: 4 (East|Acme, West|Globex, West|Umbrella, North|Acme). The &quot;|&quot; stops pairs like &quot;AB&quot; + &quot;C&quot; and &quot;A&quot; + &quot;BC&quot; from looking the same.</p>
+<h2>Trap 1: no matches returns 1, not 0</h2>
+<p>If nothing matches, FILTER returns an #N/A error, and COUNTUNIQUE counts that error as one value:</p>
+<pre><code>=COUNTUNIQUE(FILTER(B2:B9,A2:A9=&quot;South&quot;))</code></pre>
+<p>Result: 1, even though there is no South region. Wrapping the whole formula in IFERROR does not help, because there is no error to catch: =IFERROR(COUNTUNIQUE(FILTER(B2:B9,A2:A9=&quot;South&quot;)),0) also returns 1. Put IFNA around the FILTER instead:</p>
+<pre><code>=COUNTUNIQUE(IFNA(FILTER(B2:B9,A2:A9=&quot;South&quot;)))</code></pre>
+<p>Result: 0. COUNTUNIQUEIFS does not have this problem: =COUNTUNIQUEIFS(B2:B9,A2:A9,&quot;South&quot;) returns 0.</p>
+<h2>Trap 2: case and extra spaces</h2>
+<p>The condition ignores case, but the values being counted do not. COUNTUNIQUE and COUNTUNIQUEIFS treat &quot;Acme&quot;, &quot;acme&quot; and &quot;Acme &quot; (with a trailing space) as three different customers. In the sample, changing the second East Acme to &quot;acme &quot; makes =COUNTUNIQUEIFS(B2:B9,A2:A9,&quot;East&quot;) return 3 instead of 2.</p>
+<p>To count them as one, clean the values before counting:</p>
+<pre><code>=COUNTUNIQUE(ARRAYFORMULA(LOWER(TRIM(IFNA(FILTER(B2:B9,A2:A9=&quot;East&quot;))))))</code></pre>
+<p>Result: 2 with the messy &quot;acme &quot; in place. For a whole-sheet fix, Data &gt; Data cleanup &gt; Trim whitespace removes the stray spaces.</p>
+<h2>Common questions</h2>
+<p>How do I count unique values with a condition in Google Sheets? Use =COUNTUNIQUEIFS(range_to_count, criteria_range, criterion), for example =COUNTUNIQUEIFS(B2:B9,A2:A9,&quot;East&quot;). Add more criteria_range and criterion pairs for more conditions.</p>
+<p>How do I count unique values with an OR condition? Use COUNTUNIQUE with FILTER and add the tests: =COUNTUNIQUE(FILTER(B2:B9,(A2:A9=&quot;East&quot;)+(A2:A9=&quot;North&quot;))). Wrap the FILTER in IFNA if it might match nothing.</p>
+<p>Why does my unique count show 1 when nothing matches? COUNTUNIQUE is counting FILTER's #N/A error. Use =COUNTUNIQUE(IFNA(FILTER(...))) or switch to COUNTUNIQUEIFS.</p>
+<p>For counting repeats rather than distinct values, see <a href="/count-duplicates-google-sheets">How to Count Duplicates in Google Sheets (COUNTIF, COUNTUNIQUE, QUERY)</a>. To list the unique values instead of counting them, see <a href="/unique-function-google-sheets">UNIQUE in Google Sheets: Unique Values from Multiple Columns, Sorted, No Blanks</a></p>
+<h2>When an add-on helps</h2>
+<p>Disclosure: Snakbacks, the publisher of this site, makes two free add-ons for Google Sheets and sells a paid upgrade.</p>
+<p>The formulas above are all you need to count. If case and stray spaces are giving you extra &quot;unique&quot; values, Duplicate Remover for Google Sheets™, our free add-on, finds repeated rows on the columns you choose while ignoring case and extra spaces, and lets you highlight them, mark them in a column or copy them to a new sheet before you clean up. Install it free from the Google Workspace Marketplace: <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Duplicate Remover on the Marketplace</a>.</p>
+<p>Snakbacks publishes the Duplicate Remover and Fuzzy Match add-ons.</p>
+<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
+<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<div class="related"><h2 style="font-size:1.2rem;margin-top:0">More duplicates guides</h2><ul class="guide-list"><li><a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></li><li><a href="/remove-duplicates-google-sheets-multiple-columns">Remove Duplicates in Google Sheets by Multiple Columns</a></li><li><a href="/remove-duplicates-keep-latest-google-sheets">Remove Duplicates and Keep the Latest in Google Sheets</a></li><li><a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a></li></ul><p><a href="/guides">All guides</a></p></div>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a5fa0"/><rect x="12" y="14" width="26" height="9" rx="3" fill="#fff"/><rect x="12" y="28" width="26" height="9" rx="3" fill="#fff" opacity=".7"/><rect x="12" y="42" width="26" height="9" rx="3" fill="#fff" opacity=".45"/><rect x="42" y="28" width="12" height="9" rx="3" fill="#ffcf5f"/></svg><span>Snakbacks</span></a>
+<p class="muted">A small Australian studio making Google Sheets add-ons.</p>
+<p>info@snakbacks.com<br>PO Box 1400, Burpengary D.C. QLD 4505, Australia</p></div>
+<div><h2>Products</h2><ul>
+<li><a href="/fuzzy-match">Fuzzy Match</a></li><li><a href="/duplicate-remover">Duplicate Remover</a></li><li><a href="/pro">Snakbacks Pro</a></li></ul></div>
+<div><h2>Resources</h2><ul>
+<li><a href="/guides">Guides</a></li><li><a href="/fuzzy-match-tool">Free fuzzy match tool</a></li><li><a href="https://snakback.gumroad.com/l/fuzzy-formulas">Fuzzy Match Template</a></li><li><a href="https://snakback.gumroad.com/l/data-cleanup-kit">Data Cleanup Kit</a></li><li><a href="https://snakback.gumroad.com/l/levenshtein-starter">Levenshtein starter (free)</a></li></ul></div>
+<div><h2>Studio</h2><ul>
+<li><a href="/about">About</a></li><li><a href="/takeover">Add-on takeover</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="mailto:info@snakbacks.com">Contact</a></li></ul></div>
+</div>
+<p class="fine">Google Sheets, Google Workspace and Google Workspace Marketplace are trademarks of Google LLC. Snakbacks is not affiliated with or endorsed by Google. No tracking or analytics on this site.</p>
+</div></footer>
+</body>
+</html>

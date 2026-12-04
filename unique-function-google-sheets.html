@@ -76,6 +76,7 @@
 <p>To list the distinct values that meet a condition, FILTER the rows first and then take UNIQUE. Customers in the East region:</p>
 <pre><code>=UNIQUE(FILTER(A2:A7,B2:B7=&quot;East&quot;))</code></pre>
 <p>This returns Acme, Initech, acme.</p>
+<p>To count them instead of listing them, use COUNTUNIQUEIFS. There is a full walk-through, including OR conditions and a count per group, at <a href="/count-unique-values-with-condition-google-sheets">Count Unique Values with a Condition in Google Sheets (COUNTUNIQUEIFS)</a></p>
 <h2>Counting unique values</h2>
 <pre><code>=COUNTUNIQUE(A2:A7)</code></pre>
 <p>This returns 4. With blanks in the range, COUNTUNIQUE ignores empty cells, so it does not need FILTER. Careful with two columns: =COUNTUNIQUE(A2:B7) returns 7, because it counts distinct cell values (Acme, East, Globex, West, Initech, North, acme), not rows. To count unique rows, use =ROWS(UNIQUE(A2:B7)), which returns 5. =COUNTUNIQUE(TOCOL(A2:B100,1)) also returns 7, matching the one-list version above.</p>
