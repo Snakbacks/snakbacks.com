@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remove Duplicates but Keep Blank Rows in Google Sheets | Snakbacks</title>
+<meta name="description" content="To remove duplicates in Google Sheets but keep your blank rows, use a formula that lets every empty row through and keeps only the first copy of...">
+<link rel="canonical" href="https://www.snakbacks.com/remove-duplicates-keep-blank-rows-google-sheets">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1a5fa0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snakbacks">
+<meta property="og:title" content="Remove Duplicates but Keep Blank Rows in Google Sheets | Snakbacks">
+<meta property="og:description" content="To remove duplicates in Google Sheets but keep your blank rows, use a formula that lets every empty row through and keeps only the first copy of...">
+<meta property="og:url" content="https://www.snakbacks.com/remove-duplicates-keep-blank-rows-google-sheets">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Remove Duplicates but Keep Blank Rows in Google Sheets","author":{"@type":"Organization","name":"Snakbacks"},"publisher":{"@type":"Organization","name":"Snakbacks"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a5fa0"/><rect x="12" y="14" width="26" height="9" rx="3" fill="#fff"/><rect x="12" y="28" width="26" height="9" rx="3" fill="#fff" opacity=".7"/><rect x="12" y="42" width="26" height="9" rx="3" fill="#fff" opacity=".45"/><rect x="42" y="28" width="12" height="9" rx="3" fill="#ffcf5f"/></svg><span>Snakbacks</span></a>
+<nav aria-label="Main"><ul class="nav">
+<li><a href="/#products">Products</a></li>
+<li><a href="/guides" aria-current="page">Guides</a></li>
+<li><a href="/pro">Pro</a></li>
+<li><a href="/takeover">Takeover</a></li>
+<li><a href="/about">About</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<div class="wrap"><article class="page-head prose">
+<p class="crumbs"><a href="/">Home</a> / <a href="/guides">Guides</a> / <a href="/guides#duplicates">Duplicates</a></p>
+<h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">Remove Duplicates but Keep Blank Rows in Google Sheets</h1>
+<p class="ailine">Written with AI assistance; tested in a real Google Sheet.</p>
+<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
+<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<p>To remove duplicates in Google Sheets but keep your blank rows, use a formula that lets every empty row through and keeps only the first copy of everything else: =FILTER(A2:A9,(A2:A9=&quot;&quot;)+(COUNTIFS(A2:A9,A2:A9,ROW(A2:A9),&quot;&lt;=&quot;&amp;ROW(A2:A9))=1)). The built-in Data &gt; Data cleanup &gt; Remove duplicates tool treats empty rows as copies of each other, so it deletes every blank row after the first one along with the real duplicates.</p>
+<p>This page shows what the built-in tool does to blank rows, three formulas that keep them (a clean copy, a copy that keeps every row in place, and a Keep/Duplicate helper column), and the opposite job: removing duplicates and the blanks together.</p>
+<h2>The sample data</h2>
+<p>Headers in row 1, data in A2:B9, with three empty rows used as separators:</p>
+<ul><li>Apple, 5</li><li>(blank row)</li><li>Banana, 3</li><li>Apple, 2</li><li>(blank row)</li><li>Cherry, 4</li><li>Banana, 3</li><li>(blank row)</li></ul>
+<p>Column A is Name and column B is Qty. Apple and Banana each appear twice.</p>
+<h2>What the built-in tool does to blank rows</h2>
+<p>Select A1:B9, choose Data &gt; Data cleanup &gt; Remove duplicates (with UK English settings the menu says &quot;Data clean-up&quot;), tick &quot;Data has header row&quot; and confirm. In our test it reported &quot;2 duplicate rows found and removed&quot; and left:</p>
+<ul><li>Apple, 5</li><li>(blank row)</li><li>Banana, 3</li><li>Apple, 2</li><li>Cherry, 4</li></ul>
+<p>One of the two removed rows was the repeated Banana, 3. The other was the second blank row: the tool counts an empty row as a duplicate of the first empty row, so only the first blank survives and your separators collapse. The two Apple rows both stay because their Qty differs and both columns were compared. Undo (Ctrl+Z) puts everything back.</p>
+<p>If you need the blank rows, use one of the formulas below instead. They write a cleaned copy and leave the original data alone.</p>
+<h2>Keep blank rows: one formula</h2>
+<pre><code>=FILTER(A2:A9,(A2:A9=&quot;&quot;)+(COUNTIFS(A2:A9,A2:A9,ROW(A2:A9),&quot;&lt;=&quot;&amp;ROW(A2:A9))=1))</code></pre>
+<p>Result, from the cell you type it in downwards: Apple, (blank), Banana, (blank), Cherry, (blank). The second Apple and the second Banana are gone and all three blank rows are still there.</p>
+<p>How it works: COUNTIFS(A2:A9,A2:A9,ROW(A2:A9),&quot;&lt;=&quot;&amp;ROW(A2:A9)) counts how many times each value has appeared so far, from the top down to that row, so it is 1 on the first copy and 2 or more on the repeats. (A2:A9=&quot;&quot;) is true on the empty rows. Adding the two tests with + means &quot;keep the row if it is blank OR it is the first copy&quot;.</p>
+<p>To return whole rows, change only the first range. This keeps blanks and removes repeats judged on column A alone:</p>
+<pre><code>=FILTER(A2:B9,(A2:A9=&quot;&quot;)+(COUNTIFS(A2:A9,A2:A9,ROW(A2:A9),&quot;&lt;=&quot;&amp;ROW(A2:A9))=1))</code></pre>
+<p>Result: Apple 5, (blank), Banana 3, (blank), Cherry 4, (blank). Apple 2 is dropped because Apple already appeared.</p>
+<p>To judge duplicates on Name and Qty together, test both columns for blanks and add the second column to COUNTIFS:</p>
+<pre><code>=FILTER(A2:B9,(A2:A9&amp;B2:B9=&quot;&quot;)+(COUNTIFS(A2:A9,A2:A9,B2:B9,B2:B9,ROW(A2:A9),&quot;&lt;=&quot;&amp;ROW(A2:A9))=1))</code></pre>
+<p>Result: Apple 5, (blank), Banana 3, Apple 2, (blank), Cherry 4, (blank). Both Apple rows stay because their Qty differs, and only the exact repeat Banana 3 goes. For more on duplicates across several columns, see <a href="/remove-duplicates-google-sheets-multiple-columns">Remove Duplicates in Google Sheets by Multiple Columns</a></p>
+<h2>Keep every row in place: blank out the repeats</h2>
+<p>If the rows have to stay lined up with other columns, replace each repeat with an empty cell instead of removing it:</p>
+<pre><code>=ARRAYFORMULA(IF(COUNTIFS(A2:A9,A2:A9,ROW(A2:A9),&quot;&lt;=&quot;&amp;ROW(A2:A9))=1,A2:A9,&quot;&quot;))</code></pre>
+<p>Result: Apple, (blank), Banana, (blank), (blank), Cherry, (blank), (blank). The output has exactly eight rows, the same as the data, so row 5 of the result still lines up with row 5 of the sheet.</p>
+<h2>A Keep/Duplicate helper column</h2>
+<p>To check the rows yourself before deleting anything, put this in C2 and fill it down to C9:</p>
+<pre><code>=IF(A2=&quot;&quot;,&quot;Keep&quot;,IF(COUNTIF($A$2:A2,A2)=1,&quot;Keep&quot;,&quot;Duplicate&quot;))</code></pre>
+<p>Result: Keep, Keep, Keep, Duplicate, Keep, Keep, Duplicate, Keep. Blank rows always say Keep. Then turn on a filter (Data &gt; Create a filter), show only Duplicate in column C, delete those rows and remove the filter. The blank rows are never touched.</p>
+<p>If you would rather leave the blank rows unlabelled, this single formula in C2 marks only the repeats:</p>
+<pre><code>=ARRAYFORMULA(IF(A2:A9=&quot;&quot;,&quot;&quot;,IF(COUNTIFS(A2:A9,A2:A9,ROW(A2:A9),&quot;&lt;=&quot;&amp;ROW(A2:A9))&gt;1,&quot;Duplicate&quot;,&quot;&quot;)))</code></pre>
+<p>Result: Duplicate on rows 5 and 8, everything else empty.</p>
+<h2>The opposite: remove duplicates and the blanks</h2>
+<p>If you want a clean list with no empty rows at all, plain UNIQUE is not enough:</p>
+<pre><code>=UNIQUE(A2:A9)</code></pre>
+<p>Result: Apple, (blank), Banana, Cherry. UNIQUE keeps one blank as if it were a value. Filter the blanks out first:</p>
+<pre><code>=UNIQUE(FILTER(A2:A9,A2:A9&lt;&gt;&quot;&quot;))</code></pre>
+<p>Result: Apple, Banana, Cherry. More UNIQUE examples are at <a href="/unique-function-google-sheets">UNIQUE in Google Sheets: Unique Values from Multiple Columns, Sorted, No Blanks</a></p>
+<h2>Common questions</h2>
+<p>Does Remove duplicates in Google Sheets delete blank rows? It keeps the first blank row and removes the other blank rows inside the selected range, because it treats them as duplicates of each other. In our test it also counted the removed blank row in its &quot;duplicate rows found&quot; total.</p>
+<p>How do I remove duplicates without deleting the empty rows? Use =FILTER(range,(range=&quot;&quot;)+(COUNTIFS(range,range,ROW(range),&quot;&lt;=&quot;&amp;ROW(range))=1)) to get a copy without repeats, or the Keep/Duplicate helper column above and delete only the rows marked Duplicate.</p>
+<p>How do I remove duplicates without moving the other rows? Blank out the repeats instead of deleting them: =ARRAYFORMULA(IF(COUNTIFS(A2:A9,A2:A9,ROW(A2:A9),&quot;&lt;=&quot;&amp;ROW(A2:A9))=1,A2:A9,&quot;&quot;)) returns the same number of rows as the data.</p>
+<p>For the main ways to remove duplicates, see <a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></p>
+<h2>When an add-on helps</h2>
+<p>Disclosure: Snakbacks, the publisher of this site, makes two free add-ons for Google Sheets and sells a paid upgrade.</p>
+<p>The formulas above do the job. If you would rather not write them, Duplicate Remover for Google Sheets™, our free add-on, never treats empty rows as duplicates: a row whose chosen columns are all blank is never marked as a repeat. It can highlight the repeated rows, add a &quot;Duplicate?&quot; column you can filter on, or copy the repeats to a new sheet, and it ignores case and extra spaces. It does not delete anything itself, so you stay in control of what goes. Install it free from the Google Workspace Marketplace: <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Duplicate Remover on the Marketplace</a>.</p>
+<p>Snakbacks publishes the Duplicate Remover and Fuzzy Match add-ons.</p>
+<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
+<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<div class="related"><h2 style="font-size:1.2rem;margin-top:0">More duplicates guides</h2><ul class="guide-list"><li><a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></li><li><a href="/remove-duplicates-google-sheets-multiple-columns">Remove Duplicates in Google Sheets by Multiple Columns</a></li><li><a href="/remove-duplicates-keep-latest-google-sheets">Remove Duplicates and Keep the Latest in Google Sheets</a></li><li><a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a></li></ul><p><a href="/guides">All guides</a></p></div>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a5fa0"/><rect x="12" y="14" width="26" height="9" rx="3" fill="#fff"/><rect x="12" y="28" width="26" height="9" rx="3" fill="#fff" opacity=".7"/><rect x="12" y="42" width="26" height="9" rx="3" fill="#fff" opacity=".45"/><rect x="42" y="28" width="12" height="9" rx="3" fill="#ffcf5f"/></svg><span>Snakbacks</span></a>
+<p class="muted">A small Australian studio making Google Sheets add-ons.</p>
+<p>info@snakbacks.com<br>PO Box 1400, Burpengary D.C. QLD 4505, Australia</p></div>
+<div><h2>Products</h2><ul>
+<li><a href="/fuzzy-match">Fuzzy Match</a></li><li><a href="/duplicate-remover">Duplicate Remover</a></li><li><a href="/pro">Snakbacks Pro</a></li></ul></div>
+<div><h2>Resources</h2><ul>
+<li><a href="/guides">Guides</a></li><li><a href="/fuzzy-match-tool">Free fuzzy match tool</a></li><li><a href="https://snakback.gumroad.com/l/fuzzy-formulas">Fuzzy Match Template</a></li><li><a href="https://snakback.gumroad.com/l/data-cleanup-kit">Data Cleanup Kit</a></li><li><a href="https://snakback.gumroad.com/l/levenshtein-starter">Levenshtein starter (free)</a></li></ul></div>
+<div><h2>Studio</h2><ul>
+<li><a href="/about">About</a></li><li><a href="/takeover">Add-on takeover</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="mailto:info@snakbacks.com">Contact</a></li></ul></div>
+</div>
+<p class="fine">Google Sheets, Google Workspace and Google Workspace Marketplace are trademarks of Google LLC. Snakbacks is not affiliated with or endorsed by Google. No tracking or analytics on this site.</p>
+</div></footer>
+</body>
+</html>

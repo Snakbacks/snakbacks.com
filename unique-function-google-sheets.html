@@ -72,6 +72,7 @@
 <p>This returns the four values only. Sorted too:</p>
 <pre><code>=SORT(UNIQUE(FILTER(A2:A100,A2:A100&lt;&gt;&quot;&quot;)))</code></pre>
 <p>A shorter way to drop blanks is TOCOL with 1 as the second argument: =UNIQUE(TOCOL(A2:A100,1)) also returns Acme, Globex, Initech, acme.</p>
+<p>Need the opposite, removing duplicates while keeping every blank row where it is? See <a href="/remove-duplicates-keep-blank-rows-google-sheets">Remove Duplicates but Keep Blank Rows in Google Sheets</a></p>
 <h2>Unique values with a condition</h2>
 <p>To list the distinct values that meet a condition, FILTER the rows first and then take UNIQUE. Customers in the East region:</p>
 <pre><code>=UNIQUE(FILTER(A2:A7,B2:B7=&quot;East&quot;))</code></pre>
