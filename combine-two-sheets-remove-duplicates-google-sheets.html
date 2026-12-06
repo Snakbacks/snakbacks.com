@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Combine Two Sheets and Remove Duplicates in Google Sheets | Snakbacks</title>
+<meta name="description" content="To combine two sheets and remove duplicates in Google Sheets, stack the two ranges with VSTACK and wrap the result in UNIQUE:...">
+<link rel="canonical" href="https://www.snakbacks.com/combine-two-sheets-remove-duplicates-google-sheets">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1a5fa0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snakbacks">
+<meta property="og:title" content="Combine Two Sheets and Remove Duplicates in Google Sheets | Snakbacks">
+<meta property="og:description" content="To combine two sheets and remove duplicates in Google Sheets, stack the two ranges with VSTACK and wrap the result in UNIQUE:...">
+<meta property="og:url" content="https://www.snakbacks.com/combine-two-sheets-remove-duplicates-google-sheets">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Combine Two Sheets and Remove Duplicates in Google Sheets","author":{"@type":"Organization","name":"Snakbacks"},"publisher":{"@type":"Organization","name":"Snakbacks"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a5fa0"/><rect x="12" y="14" width="26" height="9" rx="3" fill="#fff"/><rect x="12" y="28" width="26" height="9" rx="3" fill="#fff" opacity=".7"/><rect x="12" y="42" width="26" height="9" rx="3" fill="#fff" opacity=".45"/><rect x="42" y="28" width="12" height="9" rx="3" fill="#ffcf5f"/></svg><span>Snakbacks</span></a>
+<nav aria-label="Main"><ul class="nav">
+<li><a href="/#products">Products</a></li>
+<li><a href="/guides" aria-current="page">Guides</a></li>
+<li><a href="/pro">Pro</a></li>
+<li><a href="/takeover">Takeover</a></li>
+<li><a href="/about">About</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<div class="wrap"><article class="page-head prose">
+<p class="crumbs"><a href="/">Home</a> / <a href="/guides">Guides</a> / <a href="/guides#duplicates">Duplicates</a></p>
+<h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">Combine Two Sheets and Remove Duplicates in Google Sheets</h1>
+<p class="ailine">Written with AI assistance; tested in a real Google Sheet.</p>
+<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
+<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<p>To combine two sheets and remove duplicates in Google Sheets, stack the two ranges with VSTACK and wrap the result in UNIQUE: =UNIQUE(VSTACK(Sheet1!A2:B4,Sheet2!A2:B5)). That gives one list with every exact repeat removed. If a value can appear with different capitals (ann@x.com and ANN@x.com), or you want one sheet's rows to win, use one of the other formulas below.</p>
+<p>The built-in Data &gt; Data cleanup &gt; Remove duplicates tool works on a range in one tab, so the usual way to de-duplicate across two tabs is to build the combined list with a formula first. Every formula on this page writes a new list and leaves both sheets alone.</p>
+<h2>The sample data</h2>
+<p>Two tabs with an Email column (A) and a Name column (B), headers in row 1.</p>
+<p>Sheet1, A2:B4:</p>
+<ul><li>ann@x.com, Ann</li><li>bob@x.com, Bob</li><li>cara@x.com, Cara</li></ul>
+<p>Sheet2, A2:B5:</p>
+<ul><li>bob@x.com, Bob</li><li>dan@x.com, Dan</li><li>ANN@x.com, Ann</li><li>eve@x.com, Eve</li></ul>
+<p>bob@x.com is in both sheets exactly. ANN@x.com is the same address as ann@x.com in different capitals.</p>
+<h2>Combine and remove exact duplicates: UNIQUE + VSTACK</h2>
+<p>One column:</p>
+<pre><code>=UNIQUE(VSTACK(Sheet1!A2:A4,Sheet2!A2:A5))</code></pre>
+<p>Result: ann@x.com, bob@x.com, cara@x.com, dan@x.com, ANN@x.com, eve@x.com. The second bob@x.com is gone. ANN@x.com stays, because UNIQUE treats different capitals as different values.</p>
+<p>Whole rows:</p>
+<pre><code>=UNIQUE(VSTACK(Sheet1!A2:B4,Sheet2!A2:B5))</code></pre>
+<p>Result: six rows, from ann@x.com Ann to eve@x.com Eve. A row is only removed when every column matches another row.</p>
+<p>The older curly-brace syntax does the same job, with a semicolon to stack: =UNIQUE({Sheet1!A2:A4;Sheet2!A2:A5}) gave the same six emails.</p>
+<h2>Ignore capitals and extra spaces</h2>
+<p>Clean the values before UNIQUE compares them:</p>
+<pre><code>=UNIQUE(ARRAYFORMULA(LOWER(TRIM(VSTACK(Sheet1!A2:A4,Sheet2!A2:A5)))))</code></pre>
+<p>Result: ann@x.com, bob@x.com, cara@x.com, dan@x.com, eve@x.com. Five addresses, because ANN@x.com became ann@x.com and matched. The output is in lower case, which is usually what you want for emails. If stray spaces are not going away, see <a href="/trim-not-working-google-sheets">TRIM Not Working in Google Sheets? Remove Hidden Spaces</a></p>
+<h2>Keep Sheet1's rows, add only the new rows from Sheet2</h2>
+<p>Often one sheet is the master list and the other has new entries. This keeps all of Sheet1 and adds only the Sheet2 rows whose email is not already in Sheet1:</p>
+<pre><code>=VSTACK(Sheet1!A2:B4,FILTER(Sheet2!A2:B5,COUNTIF(Sheet1!A2:A4,Sheet2!A2:A5)=0))</code></pre>
+<p>Result: ann@x.com Ann, bob@x.com Bob, cara@x.com Cara, dan@x.com Dan, eve@x.com Eve. Duplicates are judged on the email column only, so the other columns can differ and Sheet1's version is the one you keep. COUNTIF ignores capitals, so ANN@x.com counts as already in Sheet1 and is left out.</p>
+<p>If Sheet2 has no new rows, FILTER returns an error. Wrap that part in IFERROR, or use the open-range version below.</p>
+<h2>Whole columns that keep growing</h2>
+<p>Open-ended ranges such as Sheet1!A2:B pick up every empty row too, and UNIQUE keeps one of them. In our test =UNIQUE(VSTACK(Sheet1!A2:A,Sheet2!A2:A)) returned a blank between cara@x.com and dan@x.com. Filter the empty rows out:</p>
+<pre><code>=UNIQUE(FILTER(VSTACK(Sheet1!A2:B,Sheet2!A2:B),VSTACK(Sheet1!A2:A,Sheet2!A2:A)&lt;&gt;&quot;&quot;))</code></pre>
+<p>Result: the same six rows as the whole-row version above, with no blank row.</p>
+<p>The &quot;keep Sheet1, add new rows&quot; version with open ranges:</p>
+<pre><code>=VSTACK(FILTER(Sheet1!A2:B,Sheet1!A2:A&lt;&gt;&quot;&quot;),FILTER(Sheet2!A2:B,Sheet2!A2:A&lt;&gt;&quot;&quot;,COUNTIF(Sheet1!A2:A,Sheet2!A2:A)=0))</code></pre>
+<p>Result: ann@x.com Ann, bob@x.com Bob, cara@x.com Cara, dan@x.com Dan, eve@x.com Eve. New rows typed into either sheet appear automatically.</p>
+<h2>Find the duplicates across the two sheets</h2>
+<p>To see which rows of Sheet2 are already in Sheet1, before you combine anything:</p>
+<pre><code>=FILTER(Sheet2!A2:B5,COUNTIF(Sheet1!A2:A4,Sheet2!A2:A5)&gt;0)</code></pre>
+<p>Result: bob@x.com Bob and ANN@x.com Ann.</p>
+<p>To count them:</p>
+<pre><code>=SUMPRODUCT(COUNTIF(Sheet1!A2:A4,Sheet2!A2:A5)&gt;0)</code></pre>
+<p>Result: 2.</p>
+<p>Or label every row of Sheet2. Put this in Sheet2!C2 and fill it down:</p>
+<pre><code>=IF(COUNTIF(Sheet1!$A$2:$A$4,A2)&gt;0,&quot;In Sheet1&quot;,&quot;New&quot;)</code></pre>
+<p>Result for C2:C5: In Sheet1, New, In Sheet1, New. To colour the matches instead, see the &quot;Across two sheets&quot; section of <a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a>, and for a full two-way comparison see <a href="/compare-two-sheets-google-sheets">Compare Two Sheets in Google Sheets (Find Differences)</a></p>
+<h2>Common questions</h2>
+<p>How do I merge two sheets without duplicates? Use =UNIQUE(VSTACK(Sheet1!A2:B,Sheet2!A2:B)) for exact duplicates, adding a FILTER for blank rows if you use whole columns. To keep the first sheet's rows and add only new ones, use VSTACK with FILTER and COUNTIF as shown above.</p>
+<p>Why does UNIQUE keep two copies of the same email? The copies differ in capitals or spaces. UNIQUE compares exactly, so ann@x.com and ANN@x.com both stay. Wrap the range in LOWER(TRIM(...)) inside ARRAYFORMULA first.</p>
+<p>Can I remove duplicates across two sheets with the built-in tool? Not directly, because it works on a range in one tab. Build the combined list with a formula on a new tab, then copy it and use Edit &gt; Paste special &gt; Values only if you want plain values you can edit.</p>
+<p>For the main ways to remove duplicates in one sheet, see <a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></p>
+<h2>When an add-on helps</h2>
+<p>Disclosure: Snakbacks, the publisher of this site, makes two free add-ons for Google Sheets and sells a paid upgrade.</p>
+<p>The formulas above do the job. Once your two lists are stacked in one tab, Duplicate Remover for Google Sheets™, our free add-on, can highlight the repeated rows, add a &quot;Duplicate?&quot; column you can filter on, or copy the repeats to a new sheet, and it ignores case and extra spaces. It works on the columns you select in one sheet and does not delete anything itself. Install it free from the Google Workspace Marketplace: <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Duplicate Remover on the Marketplace</a>.</p>
+<p>Snakbacks publishes the Duplicate Remover and Fuzzy Match add-ons.</p>
+<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
+<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<div class="related"><h2 style="font-size:1.2rem;margin-top:0">More duplicates guides</h2><ul class="guide-list"><li><a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></li><li><a href="/remove-duplicates-google-sheets-multiple-columns">Remove Duplicates in Google Sheets by Multiple Columns</a></li><li><a href="/remove-duplicates-keep-latest-google-sheets">Remove Duplicates and Keep the Latest in Google Sheets</a></li><li><a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a></li></ul><p><a href="/guides">All guides</a></p></div>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a5fa0"/><rect x="12" y="14" width="26" height="9" rx="3" fill="#fff"/><rect x="12" y="28" width="26" height="9" rx="3" fill="#fff" opacity=".7"/><rect x="12" y="42" width="26" height="9" rx="3" fill="#fff" opacity=".45"/><rect x="42" y="28" width="12" height="9" rx="3" fill="#ffcf5f"/></svg><span>Snakbacks</span></a>
+<p class="muted">A small Australian studio making Google Sheets add-ons.</p>
+<p>info@snakbacks.com<br>PO Box 1400, Burpengary D.C. QLD 4505, Australia</p></div>
+<div><h2>Products</h2><ul>
+<li><a href="/fuzzy-match">Fuzzy Match</a></li><li><a href="/duplicate-remover">Duplicate Remover</a></li><li><a href="/pro">Snakbacks Pro</a></li></ul></div>
+<div><h2>Resources</h2><ul>
+<li><a href="/guides">Guides</a></li><li><a href="/fuzzy-match-tool">Free fuzzy match tool</a></li><li><a href="https://snakback.gumroad.com/l/fuzzy-formulas">Fuzzy Match Template</a></li><li><a href="https://snakback.gumroad.com/l/data-cleanup-kit">Data Cleanup Kit</a></li><li><a href="https://snakback.gumroad.com/l/levenshtein-starter">Levenshtein starter (free)</a></li></ul></div>
+<div><h2>Studio</h2><ul>
+<li><a href="/about">About</a></li><li><a href="/takeover">Add-on takeover</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="mailto:info@snakbacks.com">Contact</a></li></ul></div>
+</div>
+<p class="fine">Google Sheets, Google Workspace and Google Workspace Marketplace are trademarks of Google LLC. Snakbacks is not affiliated with or endorsed by Google. No tracking or analytics on this site.</p>
+</div></footer>
+</body>
+</html>

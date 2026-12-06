@@ -74,6 +74,7 @@
 <p>To list rows where the whole row (Item and Qty) has no exact twin, use COUNTIFS on both columns:</p>
 <pre><code>=FILTER(Sheet1!A2:B100,Sheet1!A2:A100&lt;&gt;&quot;&quot;,COUNTIFS(Sheet2!A2:A100,Sheet1!A2:A100,Sheet2!B2:B100,Sheet1!B2:B100)=0)</code></pre>
 <p>Result: Banana 3 and Date 2. Banana's row has no twin because its quantity differs.</p>
+<p>To merge the two sheets into one list with the repeats removed, see <a href="/combine-two-sheets-remove-duplicates-google-sheets">Combine Two Sheets and Remove Duplicates in Google Sheets</a></p>
 <h2>Method 4: highlight differences with conditional formatting and INDIRECT</h2>
 <p>A conditional formatting rule cannot point straight at another sheet. INDIRECT turns text into a reference and gets around that. Select Sheet1!A2:A100, open Format &gt; Conditional formatting, choose &quot;Custom formula is&quot;, and use:</p>
 <pre><code>=AND($A2&lt;&gt;&quot;&quot;,COUNTIF(INDIRECT(&quot;Sheet2!$A$2:$A$100&quot;),$A2)=0)</code></pre>
