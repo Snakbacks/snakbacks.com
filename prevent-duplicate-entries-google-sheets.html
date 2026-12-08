@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Prevent Duplicate Entries in Google Sheets (Data Validation) | Snakbacks</title>
+<meta name="description" content="To stop people typing a duplicate into a column in Google Sheets, select the column's cells (for example A2:A1000), open Data &gt; Data validation, click Add...">
+<link rel="canonical" href="https://www.snakbacks.com/prevent-duplicate-entries-google-sheets">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1a5fa0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snakbacks">
+<meta property="og:title" content="How to Prevent Duplicate Entries in Google Sheets (Data Validation) | Snakbacks">
+<meta property="og:description" content="To stop people typing a duplicate into a column in Google Sheets, select the column's cells (for example A2:A1000), open Data &gt; Data validation, click Add...">
+<meta property="og:url" content="https://www.snakbacks.com/prevent-duplicate-entries-google-sheets">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Prevent Duplicate Entries in Google Sheets (Data Validation)","author":{"@type":"Organization","name":"Snakbacks"},"publisher":{"@type":"Organization","name":"Snakbacks"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a5fa0"/><rect x="12" y="14" width="26" height="9" rx="3" fill="#fff"/><rect x="12" y="28" width="26" height="9" rx="3" fill="#fff" opacity=".7"/><rect x="12" y="42" width="26" height="9" rx="3" fill="#fff" opacity=".45"/><rect x="42" y="28" width="12" height="9" rx="3" fill="#ffcf5f"/></svg><span>Snakbacks</span></a>
+<nav aria-label="Main"><ul class="nav">
+<li><a href="/#products">Products</a></li>
+<li><a href="/guides" aria-current="page">Guides</a></li>
+<li><a href="/pro">Pro</a></li>
+<li><a href="/takeover">Takeover</a></li>
+<li><a href="/about">About</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<div class="wrap"><article class="page-head prose">
+<p class="crumbs"><a href="/">Home</a> / <a href="/guides">Guides</a> / <a href="/guides#duplicates">Duplicates</a></p>
+<h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">How to Prevent Duplicate Entries in Google Sheets (Data Validation)</h1>
+<p class="ailine">Written with AI assistance; tested in a real Google Sheet.</p>
+<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
+<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<p>To stop people typing a duplicate into a column in Google Sheets, select the column's cells (for example A2:A1000), open Data &gt; Data validation, click Add rule, choose &quot;Custom formula is&quot;, enter =COUNTIF($A$2:$A$1000,A2)=1, open Advanced options and pick &quot;Reject the input&quot;. From then on, typing a value that is already in the column is refused with a &quot;There was a problem&quot; message and the cell stays empty.</p>
+<p>This page shows that rule, a stricter version that also catches extra spaces, a case-sensitive version, a rule for duplicates across two columns (with a trap that blocks half-typed rows), what the rule does not catch (pasting), and how to find the duplicates that are already there.</p>
+<h2>The sample data</h2>
+<p>Column A holds company names, with a header in A1:</p>
+<ul><li>Company</li><li>Acme</li><li>Globex</li><li>Initech</li></ul>
+<p>The aim is that nobody can add a second Acme, Globex or Initech below them.</p>
+<h2>Block duplicates in one column</h2>
+<ol><li>Select A2:A1000 (or as far down as your list will grow).</li><li>Choose Data &gt; Data validation, then Add rule. The &quot;Apply to range&quot; box shows the range you selected.</li><li>Under Criteria, choose &quot;Custom formula is&quot; (the new rule may start as a drop-down; change it).</li><li>Enter this formula:</li></ol>
+<pre><code>=COUNTIF($A$2:$A$1000,A2)=1</code></pre>
+<ol><li>Under &quot;If the data is invalid&quot;, choose &quot;Reject the input&quot;. When you edit an existing rule this setting sits under Advanced options.</li><li>Click Done.</li></ol>
+<p>In our test, typing Acme into A5 was refused with &quot;There was a problem. The data that you entered in cell A5 violates the data validation rules set on this cell.&quot; Typing acme in lower case was refused too, because COUNTIF ignores case. A new name, Umbrella, went in normally.</p>
+<p>How it works: the formula is checked for each cell as if it were typed in that cell, so A2 becomes A3, A4 and so on, while the dollar signs keep the range fixed. COUNTIF counts how many cells in the column hold the new value, including the cell you are typing in, so a count of 1 means the value is not there yet.</p>
+<h2>Also catch extra spaces</h2>
+<p>The rule above let &quot;Acme &quot; (with a space at the end) through, because &quot;Acme &quot; and &quot;Acme&quot; are different text to COUNTIF. This version trims both sides before comparing:</p>
+<pre><code>=SUMPRODUCT(--(TRIM($A$2:$A$1000)=TRIM(A2)))=1</code></pre>
+<p>In our test it refused &quot;Acme &quot; and &quot;ACME&quot;, and still accepted Umbrella. Like COUNTIF, the = comparison ignores case.</p>
+<h2>Case-sensitive: allow Acme and acme</h2>
+<p>If upper and lower case should count as different values, compare with EXACT instead:</p>
+<pre><code>=SUMPRODUCT(--EXACT($A$2:$A$1000,A2))=1</code></pre>
+<p>We checked the logic on a list of Acme, acme, Globex, Acme. The EXACT version gave FALSE, TRUE, TRUE, FALSE (only the two identical Acme entries fail), while =COUNTIF(...)=1 gave FALSE, FALSE, TRUE, FALSE (it treats acme as a copy of Acme).</p>
+<h2>Block duplicate combinations across two columns</h2>
+<p>Sometimes a value may repeat, but not the same pair. For example a name can appear on several days, but the same name and day together only once. Select A2:B1000 and use:</p>
+<pre><code>=COUNTIFS($A$2:$A$1000,$A2,$B$2:$B$1000,$B2)&lt;=1</code></pre>
+<p>Note the dollar sign before each column letter ($A2, $B2), so both columns of the rule always look at the same row.</p>
+<p>Use &lt;=1, not =1. With =1, our test refused &quot;Bob&quot; typed into column A of a new row, because column B was still empty at that moment and the count came back as 0. With &lt;=1, the half-typed row is allowed, and the rule still steps in when the row is finished: with Ann, Mon and Ann, Tue already in the list, typing Ann and then Mon in a new row was refused at the Mon.</p>
+<p>For removing duplicate combinations that are already in a sheet, see <a href="/remove-duplicates-google-sheets-multiple-columns">Remove Duplicates in Google Sheets by Multiple Columns</a></p>
+<h2>What the rule does not stop</h2>
+<ul><li>Pasting. In our test, copying Acme from A2 and pasting it into A6 went in with no message. Both copies then showed a small red triangle in the corner, and hovering said &quot;Invalid: This cell's contents violate its validation rule.&quot; So a pasted duplicate is flagged, not refused.</li><li>Values that were there before the rule. The rule only judges new entries. Existing duplicates are flagged with the same red triangle, but nothing is removed.</li><li>Rows outside the range. If your list grows past row 1000, widen both the &quot;Apply to range&quot; box and the range inside the formula.</li><li>Different spellings. &quot;Acme Pty Ltd&quot; and &quot;Acme Pty. Ltd.&quot; are different text, so no rule on this page treats them as duplicates.</li></ul>
+<h2>Warn instead of refusing</h2>
+<p>If you would rather allow the entry but flag it, choose &quot;Show a warning&quot; instead of &quot;Reject the input&quot;. In our test, typing globex under Globex was accepted, and both cells got the red triangle. You can also tick &quot;Show help text for a selected cell&quot; to add a short note such as &quot;Each company only once&quot;.</p>
+<h2>Find the duplicates already in the list</h2>
+<p>Before you add the rule, check what is already repeated. This lists every copy of every repeated value (case is ignored):</p>
+<pre><code>=FILTER(A2:A1000,COUNTIF(A2:A1000,A2:A1000)&gt;1)</code></pre>
+<p>On Acme, acme, Globex, Acme it returned Acme, acme, Acme. To list each repeated value once:</p>
+<pre><code>=UNIQUE(FILTER(A2:A1000,COUNTIF(A2:A1000,A2:A1000)&gt;1))</code></pre>
+<p>That returned Acme and acme as two rows, because UNIQUE itself is case-sensitive.</p>
+<p>To colour the existing duplicates instead, see <a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a>. To clean them out, see <a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></p>
+<h2>Common questions</h2>
+<p>Can Google Sheets stop duplicate entries automatically? Yes, with a data validation rule using a custom formula such as =COUNTIF($A$2:$A$1000,A2)=1 and &quot;Reject the input&quot;. It refuses duplicates that are typed in. Pasted duplicates still go in, but they are flagged with a red triangle.</p>
+<p>Does data validation stop pasted duplicates? No. A pasted duplicate goes in, and both copies get a red &quot;Invalid&quot; triangle. Run the FILTER formula above now and then to catch them.</p>
+<p>Why does my two-column rule refuse the first cell of a new row? With =1, the second column is still empty when you type the first, so the count is 0 and the entry fails. Use &lt;=1 instead.</p>
+<p>Is the rule case-sensitive? No. COUNTIF and the = comparison both ignore case, so Acme blocks acme. Use the EXACT version above if case should matter.</p>
+<h2>When an add-on helps</h2>
+<p>Disclosure: Snakbacks, the publisher of this site, makes two free add-ons for Google Sheets and sells a paid upgrade.</p>
+<p>Data validation is the right tool for stopping new duplicates, and it is built in. For duplicates that are already in a sheet, Duplicate Remover for Google Sheets™, our free add-on, can highlight the repeated rows, add a &quot;Duplicate?&quot; column you can filter on, or copy the repeats to a new sheet, judged on the columns you choose. It ignores case and extra spaces, and it does not delete anything itself. Install it free from the Google Workspace Marketplace: <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Duplicate Remover on the Marketplace</a>.</p>
+<p>Snakbacks publishes the Duplicate Remover and Fuzzy Match add-ons.</p>
+<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
+<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<div class="related"><h2 style="font-size:1.2rem;margin-top:0">More duplicates guides</h2><ul class="guide-list"><li><a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></li><li><a href="/remove-duplicates-google-sheets-multiple-columns">Remove Duplicates in Google Sheets by Multiple Columns</a></li><li><a href="/remove-duplicates-keep-latest-google-sheets">Remove Duplicates and Keep the Latest in Google Sheets</a></li><li><a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a></li></ul><p><a href="/guides">All guides</a></p></div>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a5fa0"/><rect x="12" y="14" width="26" height="9" rx="3" fill="#fff"/><rect x="12" y="28" width="26" height="9" rx="3" fill="#fff" opacity=".7"/><rect x="12" y="42" width="26" height="9" rx="3" fill="#fff" opacity=".45"/><rect x="42" y="28" width="12" height="9" rx="3" fill="#ffcf5f"/></svg><span>Snakbacks</span></a>
+<p class="muted">A small Australian studio making Google Sheets add-ons.</p>
+<p>info@snakbacks.com<br>PO Box 1400, Burpengary D.C. QLD 4505, Australia</p></div>
+<div><h2>Products</h2><ul>
+<li><a href="/fuzzy-match">Fuzzy Match</a></li><li><a href="/duplicate-remover">Duplicate Remover</a></li><li><a href="/pro">Snakbacks Pro</a></li></ul></div>
+<div><h2>Resources</h2><ul>
+<li><a href="/guides">Guides</a></li><li><a href="/fuzzy-match-tool">Free fuzzy match tool</a></li><li><a href="https://snakback.gumroad.com/l/fuzzy-formulas">Fuzzy Match Template</a></li><li><a href="https://snakback.gumroad.com/l/data-cleanup-kit">Data Cleanup Kit</a></li><li><a href="https://snakback.gumroad.com/l/levenshtein-starter">Levenshtein starter (free)</a></li></ul></div>
+<div><h2>Studio</h2><ul>
+<li><a href="/about">About</a></li><li><a href="/takeover">Add-on takeover</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="mailto:info@snakbacks.com">Contact</a></li></ul></div>
+</div>
+<p class="fine">Google Sheets, Google Workspace and Google Workspace Marketplace are trademarks of Google LLC. Snakbacks is not affiliated with or endorsed by Google. No tracking or analytics on this site.</p>
+</div></footer>
+</body>
+</html>

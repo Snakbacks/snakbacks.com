@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remove Duplicates Within a Cell in Google Sheets (Comma-Separated Lists) | Snakbacks</title>
+<meta name="description" content="To remove duplicates within a cell in Google Sheets, split the cell into pieces, keep the unique ones and join them back together:...">
+<link rel="canonical" href="https://www.snakbacks.com/remove-duplicates-within-a-cell-google-sheets">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1a5fa0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snakbacks">
+<meta property="og:title" content="Remove Duplicates Within a Cell in Google Sheets (Comma-Separated Lists) | Snakbacks">
+<meta property="og:description" content="To remove duplicates within a cell in Google Sheets, split the cell into pieces, keep the unique ones and join them back together:...">
+<meta property="og:url" content="https://www.snakbacks.com/remove-duplicates-within-a-cell-google-sheets">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Remove Duplicates Within a Cell in Google Sheets (Comma-Separated Lists)","author":{"@type":"Organization","name":"Snakbacks"},"publisher":{"@type":"Organization","name":"Snakbacks"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a5fa0"/><rect x="12" y="14" width="26" height="9" rx="3" fill="#fff"/><rect x="12" y="28" width="26" height="9" rx="3" fill="#fff" opacity=".7"/><rect x="12" y="42" width="26" height="9" rx="3" fill="#fff" opacity=".45"/><rect x="42" y="28" width="12" height="9" rx="3" fill="#ffcf5f"/></svg><span>Snakbacks</span></a>
+<nav aria-label="Main"><ul class="nav">
+<li><a href="/#products">Products</a></li>
+<li><a href="/guides" aria-current="page">Guides</a></li>
+<li><a href="/pro">Pro</a></li>
+<li><a href="/takeover">Takeover</a></li>
+<li><a href="/about">About</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<div class="wrap"><article class="page-head prose">
+<p class="crumbs"><a href="/">Home</a> / <a href="/guides">Guides</a> / <a href="/guides#duplicates">Duplicates</a></p>
+<h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">Remove Duplicates Within a Cell in Google Sheets (Comma-Separated Lists)</h1>
+<p class="ailine">Written with AI assistance; tested in a real Google Sheet.</p>
+<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
+<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<p>To remove duplicates within a cell in Google Sheets, split the cell into pieces, keep the unique ones and join them back together: =ARRAYFORMULA(TEXTJOIN(&quot;, &quot;,TRUE,UNIQUE(TRIM(TOCOL(SPLIT(A2,&quot;,&quot;)))))). For a cell that says &quot;apple, banana, apple, cherry&quot; this returns &quot;apple, banana, cherry&quot;. The built-in Remove duplicates tool cannot do this, because it compares whole cells and rows, not the items inside one cell.</p>
+<p>This page explains how that formula works, why it needs ARRAYFORMULA, how to ignore upper and lower case, how to do a whole column with one formula, other separators (spaces and line breaks), and how to count or flag the repeats in a cell.</p>
+<h2>The sample data</h2>
+<p>Header in A1, one list per cell:</p>
+<ul><li>A2: apple, banana, apple, cherry</li><li>A3: Red,red, Blue ,Green,Blue</li><li>A4: x</li><li>A5: the cat the hat</li><li>A6: a, b and a on three separate lines (line breaks inside the cell)</li><li>A7: (empty)</li></ul>
+<p>Every result below comes from testing these formulas in a real Google Sheet.</p>
+<h2>One cell: split, UNIQUE, join</h2>
+<p>Put this in B2:</p>
+<pre><code>=ARRAYFORMULA(TEXTJOIN(&quot;, &quot;,TRUE,UNIQUE(TRIM(TOCOL(SPLIT(A2,&quot;,&quot;))))))</code></pre>
+<p>Result: apple, banana, cherry.</p>
+<p>How it works, from the inside out:</p>
+<ul><li>SPLIT(A2,&quot;,&quot;) breaks the text at every comma into separate cells, in a row.</li><li>TOCOL turns that row into a column, because UNIQUE looks for repeated rows.</li><li>TRIM removes the space that follows each comma, so &quot; apple&quot; and &quot;apple&quot; count as the same item.</li><li>UNIQUE keeps the first copy of each item, in the original order.</li><li>TEXTJOIN(&quot;, &quot;,TRUE, ...) glues the pieces back into one cell with a comma and a space between them. TRUE skips empty pieces.</li></ul>
+<p>Split on &quot;,&quot; rather than &quot;, &quot;. SPLIT treats every character of the separator as its own separator, so &quot;, &quot; would also split &quot;New York&quot; into two items.</p>
+<h2>Why ARRAYFORMULA matters</h2>
+<p>Without it, the formula quietly goes wrong:</p>
+<pre><code>=TEXTJOIN(&quot;, &quot;,TRUE,UNIQUE(TRIM(TOCOL(SPLIT(A2,&quot;,&quot;)))))</code></pre>
+<p>Result in our test: just &quot;apple&quot;. TRIM only works on a whole list of values inside ARRAYFORMULA; on its own here it returns the first item only. There is no error message, so it is easy to miss. Wrap the formula in ARRAYFORMULA, as above, and you get all three items.</p>
+<p>Two variants that give the same result, apple, banana, cherry:</p>
+<pre><code>=ARRAYFORMULA(TEXTJOIN(&quot;, &quot;,TRUE,UNIQUE(TRIM(SPLIT(A2,&quot;,&quot;)),TRUE)))</code></pre>
+<pre><code>=ARRAYFORMULA(TEXTJOIN(&quot;, &quot;,TRUE,SORT(UNIQUE(TRIM(TOCOL(SPLIT(A2,&quot;,&quot;)))))))</code></pre>
+<p>The first skips TOCOL and tells UNIQUE to compare columns instead (the TRUE at the end of UNIQUE). The second sorts the items A to Z.</p>
+<h2>Ignore upper and lower case</h2>
+<p>UNIQUE is case-sensitive. On A3 (Red,red, Blue ,Green,Blue) the main formula returns Red, red, Blue, Green: the extra spaces around Blue are fixed by TRIM, but Red and red both stay.</p>
+<p>To treat them as the same and return everything in lower case:</p>
+<pre><code>=ARRAYFORMULA(TEXTJOIN(&quot;, &quot;,TRUE,UNIQUE(LOWER(TRIM(TOCOL(SPLIT(A3,&quot;,&quot;)))))))</code></pre>
+<p>Result: red, blue, green.</p>
+<p>To ignore case but keep each item as it was first written:</p>
+<pre><code>=ARRAYFORMULA(LET(w,TRIM(TOCOL(SPLIT(A3,&quot;,&quot;))),TEXTJOIN(&quot;, &quot;,TRUE,FILTER(w,XMATCH(LOWER(w),LOWER(w))=SEQUENCE(ROWS(w))))))</code></pre>
+<p>Result: Red, Blue, Green. XMATCH finds where each item first appears (in lower case), and FILTER keeps an item only at that first position. More on case in lookups: <a href="/case-insensitive-match-google-sheets">Case-Sensitive and Case-Insensitive Match in Google Sheets</a></p>
+<h2>A whole column with one formula</h2>
+<p>To clean every cell in A2:A7 at once, put this in B2:</p>
+<pre><code>=MAP(A2:A7,LAMBDA(c,IF(c=&quot;&quot;,&quot;&quot;,ARRAYFORMULA(TEXTJOIN(&quot;, &quot;,TRUE,UNIQUE(TRIM(TOCOL(SPLIT(c,&quot;,&quot;)))))))))</code></pre>
+<p>Result, one row per cell: apple, banana, cherry / Red, red, Blue, Green / x / the cat the hat / (the a, b, a cell unchanged, since it has no commas) / (empty). The IF(c=&quot;&quot;,&quot;&quot;, ...) part keeps empty cells empty instead of returning an error.</p>
+<p>BYROW works too and gave the same results in our test:</p>
+<pre><code>=BYROW(A2:A7,LAMBDA(c,IF(c=&quot;&quot;,&quot;&quot;,TEXTJOIN(&quot;, &quot;,TRUE,UNIQUE(TOCOL(ARRAYFORMULA(TRIM(SPLIT(c,&quot;,&quot;)))))))))</code></pre>
+<p>The results spill down from B2, so keep the cells below it empty. To keep the cleaned text and drop the formula, copy the column and use Edit &gt; Paste special &gt; Values only.</p>
+<h2>Other separators: spaces and line breaks</h2>
+<p>For words separated by spaces, split and join on a space and leave out TRIM:</p>
+<pre><code>=TEXTJOIN(&quot; &quot;,TRUE,UNIQUE(TOCOL(SPLIT(A5,&quot; &quot;))))</code></pre>
+<p>Result: the cat hat.</p>
+<p>For items on separate lines inside one cell, CHAR(10) is the line break:</p>
+<pre><code>=TEXTJOIN(CHAR(10),TRUE,UNIQUE(TOCOL(SPLIT(A6,CHAR(10)))))</code></pre>
+<p>Result: a and b on two lines. If your items are separated by semicolons, use &quot;;&quot; in both places instead.</p>
+<h2>Count or flag the repeats in a cell</h2>
+<p>Number of items in A2, repeats included:</p>
+<pre><code>=COUNTA(SPLIT(A2,&quot;,&quot;))</code></pre>
+<p>Result: 4.</p>
+<p>Number of different items:</p>
+<pre><code>=ARRAYFORMULA(COUNTA(UNIQUE(TRIM(TOCOL(SPLIT(A2,&quot;,&quot;))))))</code></pre>
+<p>Result: 3. Use UNIQUE(LOWER(...)) to ignore case: on A3 that gives 3 (red, blue, green).</p>
+<p>TRUE if the cell contains a repeated item:</p>
+<pre><code>=ARRAYFORMULA(COUNTA(SPLIT(A2,&quot;,&quot;))&gt;COUNTA(UNIQUE(TRIM(TOCOL(SPLIT(A2,&quot;,&quot;))))))</code></pre>
+<p>Result: TRUE for A2 and FALSE for A4. For counting repeated values across a column rather than inside one cell, see <a href="/count-duplicates-google-sheets">How to Count Duplicates in Google Sheets (COUNTIF, COUNTUNIQUE, QUERY)</a></p>
+<h2>Common questions</h2>
+<p>How do I remove duplicate words in a cell in Google Sheets? Split on a space instead of a comma: =TEXTJOIN(&quot; &quot;,TRUE,UNIQUE(TOCOL(SPLIT(A5,&quot; &quot;)))) turns &quot;the cat the hat&quot; into &quot;the cat hat&quot;.</p>
+<p>Why does my formula return only the first item? TRIM, LOWER and similar functions return a single value unless they run inside ARRAYFORMULA. Wrap the whole formula in ARRAYFORMULA.</p>
+<p>Can the built-in Remove duplicates tool clean up a single cell? No. Data &gt; Data cleanup &gt; Remove duplicates compares whole cells across rows, so it never looks at the items inside one cell. To remove duplicate rows, see <a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></p>
+<h2>When an add-on helps</h2>
+<p>Disclosure: Snakbacks, the publisher of this site, makes two free add-ons for Google Sheets and sells a paid upgrade.</p>
+<p>For this job the formulas above are the right tool. Our free Duplicate Remover add-on works on whole rows (it highlights repeated rows, adds a &quot;Duplicate?&quot; column, or copies the repeats to a new sheet), so it does not clean up the items inside one cell. If your repeats are whole rows rather than items in a cell, it is free on the Google Workspace Marketplace: <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Duplicate Remover on the Marketplace</a>.</p>
+<p>Snakbacks publishes the Duplicate Remover and Fuzzy Match add-ons.</p>
+<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
+<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<div class="related"><h2 style="font-size:1.2rem;margin-top:0">More duplicates guides</h2><ul class="guide-list"><li><a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></li><li><a href="/remove-duplicates-google-sheets-multiple-columns">Remove Duplicates in Google Sheets by Multiple Columns</a></li><li><a href="/remove-duplicates-keep-latest-google-sheets">Remove Duplicates and Keep the Latest in Google Sheets</a></li><li><a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a></li></ul><p><a href="/guides">All guides</a></p></div>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a5fa0"/><rect x="12" y="14" width="26" height="9" rx="3" fill="#fff"/><rect x="12" y="28" width="26" height="9" rx="3" fill="#fff" opacity=".7"/><rect x="12" y="42" width="26" height="9" rx="3" fill="#fff" opacity=".45"/><rect x="42" y="28" width="12" height="9" rx="3" fill="#ffcf5f"/></svg><span>Snakbacks</span></a>
+<p class="muted">A small Australian studio making Google Sheets add-ons.</p>
+<p>info@snakbacks.com<br>PO Box 1400, Burpengary D.C. QLD 4505, Australia</p></div>
+<div><h2>Products</h2><ul>
+<li><a href="/fuzzy-match">Fuzzy Match</a></li><li><a href="/duplicate-remover">Duplicate Remover</a></li><li><a href="/pro">Snakbacks Pro</a></li></ul></div>
+<div><h2>Resources</h2><ul>
+<li><a href="/guides">Guides</a></li><li><a href="/fuzzy-match-tool">Free fuzzy match tool</a></li><li><a href="https://snakback.gumroad.com/l/fuzzy-formulas">Fuzzy Match Template</a></li><li><a href="https://snakback.gumroad.com/l/data-cleanup-kit">Data Cleanup Kit</a></li><li><a href="https://snakback.gumroad.com/l/levenshtein-starter">Levenshtein starter (free)</a></li></ul></div>
+<div><h2>Studio</h2><ul>
+<li><a href="/about">About</a></li><li><a href="/takeover">Add-on takeover</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="mailto:info@snakbacks.com">Contact</a></li></ul></div>
+</div>
+<p class="fine">Google Sheets, Google Workspace and Google Workspace Marketplace are trademarks of Google LLC. Snakbacks is not affiliated with or endorsed by Google. No tracking or analytics on this site.</p>
+</div></footer>
+</body>
+</html>

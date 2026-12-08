@@ -71,6 +71,7 @@
 <p>If that is awkward, use a helper column instead. In B2 on Sheet1, type =COUNTIF(Sheet2!$A$2:$A$100,A2)&gt;0 and fill down, then base your rule on column B.</p>
 <h2>Remove the highlight</h2>
 <ul><li>Conditional formatting: select the range, open Format &gt; Conditional formatting, hover over the rule and click the bin icon. The values stay put and only the colour goes.</li><li>A manual fill colour: select the cells and choose Fill colour &gt; Reset.</li><li>Highlights from a rule come back whenever the rule matches. Deleting the data does not delete the rule, so remove the rule too if you are reusing the sheet.</li></ul>
+<p>To refuse a duplicate when someone types it, rather than colour it afterwards, use a data validation rule: <a href="/prevent-duplicate-entries-google-sheets">How to Prevent Duplicate Entries in Google Sheets (Data Validation)</a></p>
 <h2>Why a highlight is missing</h2>
 <ul><li>Extra spaces. &quot;Date &quot; and &quot;Date&quot; are not equal. Use Data &gt; Data cleanup &gt; Trim whitespace first.</li><li>Numbers stored as text. A &quot;1001&quot; typed as text will not match the number 1001.</li><li>Range too short. If your data goes past row 100, widen both the &quot;Apply to range&quot; box and the formula.</li><li>Spelling differences. &quot;Jon Smith&quot; and &quot;John Smith&quot; are different strings, so no formula here flags them.</li></ul>
 <h2>When an add-on or script pack helps</h2>

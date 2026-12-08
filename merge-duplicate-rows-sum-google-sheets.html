@@ -67,7 +67,7 @@
 <pre><code>=TEXTJOIN(&quot;, &quot;,TRUE,FILTER($B$2:$B$6,$A$2:$A$6=E2))</code></pre>
 <p>For Acme this gives East, East, West, which keeps repeats. Wrap FILTER in UNIQUE to drop them:</p>
 <pre><code>=TEXTJOIN(&quot;, &quot;,TRUE,UNIQUE(FILTER($B$2:$B$6,$A$2:$A$6=E2)))</code></pre>
-<p>Acme gives East, West and Globex gives West. TRUE tells TEXTJOIN to skip empty values. QUERY cannot join text, so use this method for that job.</p>
+<p>Acme gives East, West and Globex gives West. TRUE tells TEXTJOIN to skip empty values. QUERY cannot join text, so use this method for that job. If you already have a cell with repeats in it, like &quot;East, East, West&quot;, see <a href="/remove-duplicates-within-a-cell-google-sheets">Remove Duplicates Within a Cell in Google Sheets (Comma-Separated Lists)</a></p>
 <h2>Keep it live, or paste values?</h2>
 <p>The formulas above are live. When the source data changes, the totals update. That is what you want for a reporting tab. Things to know:</p>
 <ul><li>The result spills into the cells below and to the right. If anything sits in the way, you get a #REF! error saying the array result was not expanded. Clear the cells in its path.</li><li>Leave your source data alone and build the merged result on another tab.</li><li>To freeze the result, select it, copy it, then Edit &gt; Paste special &gt; Values only (Ctrl+Shift+V). The numbers stay, the formulas go, and you can sort or edit them freely. Do this on a copy of the tab if you intend to delete the original rows.</li></ul>
