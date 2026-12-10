@@ -50,7 +50,7 @@
 <p>Apple, Banana, apple and Banana are highlighted (A2, A3, A4, A6). COUNTIF ignores case, so &quot;apple&quot; counts as a repeat of &quot;Apple&quot;.</p>
 <p>Highlight only the repeats and leave the first occurrence alone:</p>
 <pre><code>=AND($A2&lt;&gt;&quot;&quot;,COUNTIF($A$2:$A2,$A2)&gt;1)</code></pre>
-<p>Only A4 and A6 are highlighted. The range grows as it goes down, so each cell counts only what is above it and itself. To get a number instead of a colour, such as how many duplicates there are, see <a href="/count-duplicates-google-sheets">How to Count Duplicates in Google Sheets (COUNTIF, COUNTUNIQUE, QUERY)</a></p>
+<p>Only A4 and A6 are highlighted. The range grows as it goes down, so each cell counts only what is above it and itself. To get a number instead of a colour, such as how many duplicates there are, see <a href="/count-duplicates-google-sheets">How to Count Duplicates in Google Sheets (COUNTIF, COUNTUNIQUE, QUERY)</a>. To label each row &quot;First&quot; or &quot;Duplicate&quot; in a helper column instead, see <a href="/mark-first-occurrence-duplicates-google-sheets">Mark the First Occurrence and Number Duplicates in Google Sheets (Running Count)</a></p>
 <p>If case matters, so &quot;Apple&quot; and &quot;apple&quot; are different, use EXACT:</p>
 <pre><code>=AND($A2&lt;&gt;&quot;&quot;,SUMPRODUCT(--EXACT($A$2:$A$100,$A2))&gt;1)</code></pre>
 <p>Now only the two Banana cells (A3 and A6) are highlighted.</p>

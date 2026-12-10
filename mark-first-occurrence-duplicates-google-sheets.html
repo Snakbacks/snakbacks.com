@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mark the First Occurrence and Number Duplicates in Google Sheets (Running Count) | Snakbacks</title>
+<meta name="description" content="To mark the first occurrence of each value in Google Sheets and number the repeats 2, 3 and so on, put =COUNTIF($A$2:A2,A2) in a helper column and fill it...">
+<link rel="canonical" href="https://www.snakbacks.com/mark-first-occurrence-duplicates-google-sheets">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1a5fa0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snakbacks">
+<meta property="og:title" content="Mark the First Occurrence and Number Duplicates in Google Sheets (Running Count) | Snakbacks">
+<meta property="og:description" content="To mark the first occurrence of each value in Google Sheets and number the repeats 2, 3 and so on, put =COUNTIF($A$2:A2,A2) in a helper column and fill it...">
+<meta property="og:url" content="https://www.snakbacks.com/mark-first-occurrence-duplicates-google-sheets">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mark the First Occurrence and Number Duplicates in Google Sheets (Running Count)","author":{"@type":"Organization","name":"Snakbacks"},"publisher":{"@type":"Organization","name":"Snakbacks"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a5fa0"/><rect x="12" y="14" width="26" height="9" rx="3" fill="#fff"/><rect x="12" y="28" width="26" height="9" rx="3" fill="#fff" opacity=".7"/><rect x="12" y="42" width="26" height="9" rx="3" fill="#fff" opacity=".45"/><rect x="42" y="28" width="12" height="9" rx="3" fill="#ffcf5f"/></svg><span>Snakbacks</span></a>
+<nav aria-label="Main"><ul class="nav">
+<li><a href="/#products">Products</a></li>
+<li><a href="/guides" aria-current="page">Guides</a></li>
+<li><a href="/pro">Pro</a></li>
+<li><a href="/takeover">Takeover</a></li>
+<li><a href="/about">About</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<div class="wrap"><article class="page-head prose">
+<p class="crumbs"><a href="/">Home</a> / <a href="/guides">Guides</a> / <a href="/guides#duplicates">Duplicates</a></p>
+<h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">Mark the First Occurrence and Number Duplicates in Google Sheets (Running Count)</h1>
+<p class="ailine">Written with AI assistance; tested in a real Google Sheet.</p>
+<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
+<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<p>To mark the first occurrence of each value in Google Sheets and number the repeats 2, 3 and so on, put =COUNTIF($A$2:A2,A2) in a helper column and fill it down. The first time a value appears it shows 1, the second time 2, the third time 3. Wrap it in IF to get words: =IF(COUNTIF($A$2:A2,A2)=1,&quot;First&quot;,&quot;Duplicate&quot;).</p>
+<p>This page shows the running count, a &quot;First / Duplicate&quot; label, numbered IDs like Apple-1 and Apple-2, a one-formula version for the whole column, a version that checks two columns, a case-sensitive version, how to mark the last occurrence instead, and how to pull out only the first (or last) occurrences.</p>
+<h2>The sample data</h2>
+<p>Headers in row 1, data in A2:B8:</p>
+<ul><li>Apple, North</li><li>Banana, South</li><li>apple, North</li><li>Cherry, East</li><li>Banana, North</li><li>Apple, South</li><li>Date, East</li></ul>
+<p>Column A is Name and column B is City. Apple appears three times (once as lower-case &quot;apple&quot;) and Banana twice.</p>
+<h2>Number each occurrence (running count)</h2>
+<p>Put this in C2 and fill it down to C8:</p>
+<pre><code>=COUNTIF($A$2:A2,A2)</code></pre>
+<p>Result: 1, 1, 2, 1, 2, 3, 1.</p>
+<p>How it works: the start of the range is locked ($A$2) and the end (A2) is not, so the range grows as you fill down. Row 4 counts A2:A4, row 7 counts A2:A7. Each row only counts itself and the rows above it, so the number is &quot;which copy is this&quot;. COUNTIF ignores capital letters, so &quot;apple&quot; in row 4 is the second Apple and the Apple in row 7 is the third.</p>
+<h2>Mark the first occurrence and the duplicates</h2>
+<p>Same idea, with a label. In D2, filled down:</p>
+<pre><code>=IF(COUNTIF($A$2:A2,A2)=1,&quot;First&quot;,&quot;Duplicate&quot;)</code></pre>
+<p>Result: First, First, Duplicate, First, Duplicate, Duplicate, First.</p>
+<p>For TRUE/FALSE instead (handy for filters and checkboxes), use:</p>
+<pre><code>=COUNTIF($A$2:A2,A2)&gt;1</code></pre>
+<p>Result: FALSE, FALSE, TRUE, FALSE, TRUE, TRUE, FALSE. TRUE means &quot;this is a repeat of something above&quot;. Filter on TRUE to see or delete the extra copies while keeping each first one.</p>
+<p>To colour the repeats instead of labelling them, use the same formula as a conditional formatting rule: <a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a></p>
+<h2>Give each duplicate a numbered ID</h2>
+<p>Join the value and its running count:</p>
+<pre><code>=A2&amp;&quot;-&quot;&amp;COUNTIF($A$2:A2,A2)</code></pre>
+<p>Result: Apple-1, Banana-1, apple-2, Cherry-1, Banana-2, Apple-3, Date-1. Every row now has a different key, which is useful when a lookup has to tell the copies apart.</p>
+<h2>One formula for the whole column</h2>
+<p>Filling down breaks when new rows are added below. This single formula in J2 numbers the whole column and leaves empty rows blank:</p>
+<pre><code>=ARRAYFORMULA(IF(A2:A=&quot;&quot;,&quot;&quot;,COUNTIFS(A2:A,A2:A,ROW(A2:A),&quot;&lt;=&quot;&amp;ROW(A2:A))))</code></pre>
+<p>Result: 1, 1, 2, 1, 2, 3, 1, then blanks.</p>
+<p>How it works: COUNTIFS counts the rows where the name matches and the row number is at or above the current row, which is the same &quot;count so far&quot; as the fill-down version. Keep the cells below J2 empty, because the formula fills them.</p>
+<h2>Count only when two columns match</h2>
+<p>To number a repeat only when both Name and City match, add a second pair to COUNTIFS. In F2, filled down:</p>
+<pre><code>=COUNTIFS($A$2:A2,A2,$B$2:B2,B2)</code></pre>
+<p>Result: 1, 1, 2, 1, 1, 1, 1. Only &quot;apple, North&quot; is a second copy (of &quot;Apple, North&quot;). &quot;Banana, North&quot; and &quot;Apple, South&quot; now count as first occurrences because their City differs.</p>
+<h2>Case-sensitive running count</h2>
+<p>COUNTIF treats Apple and apple as the same. If capital letters matter, use EXACT. In H2, filled down:</p>
+<pre><code>=SUMPRODUCT(--EXACT($A$2:A2,A2))</code></pre>
+<p>Result: 1, 1, 1, 1, 2, 2, 1. Lower-case &quot;apple&quot; is now a first occurrence, and the Apple in row 7 is only the second Apple.</p>
+<h2>Mark the last occurrence instead</h2>
+<p>To keep the newest entry when new rows are added at the bottom, flip the range so it runs from the current row to the end. In G2, filled down:</p>
+<pre><code>=IF(COUNTIF(A2:$A$8,A2)=1,&quot;Last&quot;,&quot;Earlier&quot;)</code></pre>
+<p>Result: Earlier, Earlier, Earlier, Last, Last, Last, Last. This time the end ($A$8) is locked and the start moves, so each row counts itself and the rows below it. For more ways to keep the latest row by date, see <a href="/remove-duplicates-keep-latest-google-sheets">Remove Duplicates and Keep the Latest in Google Sheets</a></p>
+<h2>List only the first (or last) occurrences</h2>
+<p>To pull the first occurrence of each name, with the whole row:</p>
+<pre><code>=FILTER(A2:B8,COUNTIFS(A2:A8,A2:A8,ROW(A2:A8),&quot;&lt;=&quot;&amp;ROW(A2:A8))=1)</code></pre>
+<p>Result: Apple North, Banana South, Cherry East, Date East.</p>
+<p>For the last occurrence of each name, change &quot;&lt;=&quot; to &quot;&gt;=&quot;:</p>
+<pre><code>=FILTER(A2:B8,COUNTIFS(A2:A8,A2:A8,ROW(A2:A8),&quot;&gt;=&quot;&amp;ROW(A2:A8))=1)</code></pre>
+<p>Result: Cherry East, Banana North, Apple South, Date East. The rows stay in their original order.</p>
+<p>To count how many extra copies there are (everything after the first occurrence):</p>
+<pre><code>=SUMPRODUCT(--(COUNTIFS(A2:A8,A2:A8,ROW(A2:A8),&quot;&lt;=&quot;&amp;ROW(A2:A8))&gt;1))</code></pre>
+<p>Result: 3 (apple, Banana and Apple in rows 4, 6 and 7). For other ways to count repeats, see <a href="/count-duplicates-google-sheets">How to Count Duplicates in Google Sheets (COUNTIF, COUNTUNIQUE, QUERY)</a></p>
+<h2>Common questions</h2>
+<p>How do I mark the first occurrence of a duplicate in Google Sheets? Fill =IF(COUNTIF($A$2:A2,A2)=1,&quot;First&quot;,&quot;Duplicate&quot;) down a helper column. The first copy of each value says First and every later copy says Duplicate.</p>
+<p>How do I number duplicates in Google Sheets? Fill =COUNTIF($A$2:A2,A2) down. It gives 1 for the first copy, 2 for the second and so on. For the whole column in one formula, use the ARRAYFORMULA and COUNTIFS version above.</p>
+<p>Why does my running count treat &quot;Apple&quot; and &quot;apple&quot; as the same? COUNTIF and COUNTIFS ignore capital letters. Use =SUMPRODUCT(--EXACT($A$2:A2,A2)) for a case-sensitive count.</p>
+<p>To remove the extra copies once they are marked, see <a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></p>
+<h2>When an add-on helps</h2>
+<p>Disclosure: Snakbacks, the publisher of this site, makes two free add-ons for Google Sheets and sells a paid upgrade.</p>
+<p>Duplicate Remover for Google Sheets™, our free add-on, has a Mark option that does the &quot;First / Duplicate&quot; job without a formula. It adds a &quot;Duplicate?&quot; column to the right of your data and writes Duplicate on every extra copy and Unique on the rest. You choose which columns to compare, whether to keep the first or the last copy, and whether to ignore capital letters and extra spaces. It writes plain text, so the labels don't change when you add rows later; run it again after adding data. Install it free from the Google Workspace Marketplace: <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Duplicate Remover on the Marketplace</a>.</p>
+<p>Snakbacks publishes the Duplicate Remover and Fuzzy Match add-ons.</p>
+<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
+<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<div class="related"><h2 style="font-size:1.2rem;margin-top:0">More duplicates guides</h2><ul class="guide-list"><li><a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></li><li><a href="/remove-duplicates-google-sheets-multiple-columns">Remove Duplicates in Google Sheets by Multiple Columns</a></li><li><a href="/remove-duplicates-keep-latest-google-sheets">Remove Duplicates and Keep the Latest in Google Sheets</a></li><li><a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a></li></ul><p><a href="/guides">All guides</a></p></div>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a5fa0"/><rect x="12" y="14" width="26" height="9" rx="3" fill="#fff"/><rect x="12" y="28" width="26" height="9" rx="3" fill="#fff" opacity=".7"/><rect x="12" y="42" width="26" height="9" rx="3" fill="#fff" opacity=".45"/><rect x="42" y="28" width="12" height="9" rx="3" fill="#ffcf5f"/></svg><span>Snakbacks</span></a>
+<p class="muted">A small Australian studio making Google Sheets add-ons.</p>
+<p>info@snakbacks.com<br>PO Box 1400, Burpengary D.C. QLD 4505, Australia</p></div>
+<div><h2>Products</h2><ul>
+<li><a href="/fuzzy-match">Fuzzy Match</a></li><li><a href="/duplicate-remover">Duplicate Remover</a></li><li><a href="/pro">Snakbacks Pro</a></li></ul></div>
+<div><h2>Resources</h2><ul>
+<li><a href="/guides">Guides</a></li><li><a href="/fuzzy-match-tool">Free fuzzy match tool</a></li><li><a href="https://snakback.gumroad.com/l/fuzzy-formulas">Fuzzy Match Template</a></li><li><a href="https://snakback.gumroad.com/l/data-cleanup-kit">Data Cleanup Kit</a></li><li><a href="https://snakback.gumroad.com/l/levenshtein-starter">Levenshtein starter (free)</a></li></ul></div>
+<div><h2>Studio</h2><ul>
+<li><a href="/about">About</a></li><li><a href="/takeover">Add-on takeover</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="mailto:info@snakbacks.com">Contact</a></li></ul></div>
+</div>
+<p class="fine">Google Sheets, Google Workspace and Google Workspace Marketplace are trademarks of Google LLC. Snakbacks is not affiliated with or endorsed by Google. No tracking or analytics on this site.</p>
+</div></footer>
+</body>
+</html>

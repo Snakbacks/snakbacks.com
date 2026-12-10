@@ -49,7 +49,7 @@
 <p>B2:B7 gives 2, 2, 2, 1, 2, 1. Each row shows how many times its value appears in the whole list, including itself.</p>
 <p>For a running count, where the first copy is 1 and the next is 2:</p>
 <pre><code>=IF(A2=&quot;&quot;,&quot;&quot;,COUNTIF($A$2:A2,A2))</code></pre>
-<p>B2:B7 gives 1, 1, 2, 1, 2, 1. Anything above 1 is a repeat, so you can filter on it.</p>
+<p>B2:B7 gives 1, 1, 2, 1, 2, 1. Anything above 1 is a repeat, so you can filter on it. For a one-formula version, &quot;First / Duplicate&quot; labels and numbered IDs like Apple-2, see <a href="/mark-first-occurrence-duplicates-google-sheets">Mark the First Occurrence and Number Duplicates in Google Sheets (Running Count)</a></p>
 <p>To count one specific value, use =COUNTIF(A2:A7,&quot;Banana&quot;), which gives 2.</p>
 <h2>How many duplicate rows</h2>
 <p>This depends on whether you count the first copy.</p>
