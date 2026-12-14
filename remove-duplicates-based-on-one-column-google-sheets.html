@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remove Duplicates Based on One Column in Google Sheets (Keep the Whole Row) | Snakbacks</title>
+<meta name="description" content="To remove duplicates based on one column in Google Sheets and keep the rest of each row, use =SORTN(A2:C8,9^9,2,1,TRUE). It keeps one row for each value...">
+<link rel="canonical" href="https://www.snakbacks.com/remove-duplicates-based-on-one-column-google-sheets">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1a5fa0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snakbacks">
+<meta property="og:title" content="Remove Duplicates Based on One Column in Google Sheets (Keep the Whole Row) | Snakbacks">
+<meta property="og:description" content="To remove duplicates based on one column in Google Sheets and keep the rest of each row, use =SORTN(A2:C8,9^9,2,1,TRUE). It keeps one row for each value...">
+<meta property="og:url" content="https://www.snakbacks.com/remove-duplicates-based-on-one-column-google-sheets">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Remove Duplicates Based on One Column in Google Sheets (Keep the Whole Row)","author":{"@type":"Organization","name":"Snakbacks"},"publisher":{"@type":"Organization","name":"Snakbacks"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a5fa0"/><rect x="12" y="14" width="26" height="9" rx="3" fill="#fff"/><rect x="12" y="28" width="26" height="9" rx="3" fill="#fff" opacity=".7"/><rect x="12" y="42" width="26" height="9" rx="3" fill="#fff" opacity=".45"/><rect x="42" y="28" width="12" height="9" rx="3" fill="#ffcf5f"/></svg><span>Snakbacks</span></a>
+<nav aria-label="Main"><ul class="nav">
+<li><a href="/#products">Products</a></li>
+<li><a href="/guides" aria-current="page">Guides</a></li>
+<li><a href="/pro">Pro</a></li>
+<li><a href="/takeover">Takeover</a></li>
+<li><a href="/about">About</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<div class="wrap"><article class="page-head prose">
+<p class="crumbs"><a href="/">Home</a> / <a href="/guides">Guides</a> / <a href="/guides#duplicates">Duplicates</a></p>
+<h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">Remove Duplicates Based on One Column in Google Sheets (Keep the Whole Row)</h1>
+<p class="ailine">Written with AI assistance; tested in a real Google Sheet.</p>
+<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
+<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<p>To remove duplicates based on one column in Google Sheets and keep the rest of each row, use =SORTN(A2:C8,9^9,2,1,TRUE). It keeps one row for each value in column A, with all its other columns, and drops the later rows that repeat that value. If you want the rows to stay in their original order instead of being sorted, use =FILTER(A2:C8,COUNTIFS(A2:A8,A2:A8,ROW(A2:A8),&quot;&lt;=&quot;&amp;ROW(A2:A8))=1).</p>
+<p>UNIQUE alone can't do this job: given several columns it only removes rows where every column matches. This page shows both formulas, how to judge duplicates by a different column or by two columns, how to keep the last row or the row with the highest value, a case-sensitive version, and how to do it in place with the built-in Remove duplicates tool.</p>
+<h2>The sample data</h2>
+<p>Headers in row 1, data in A2:C8:</p>
+<ul><li>Apple, North, 5</li><li>Banana, South, 3</li><li>apple, North, 2</li><li>Cherry, East, 4</li><li>Banana, North, 6</li><li>Apple, South, 1</li><li>Date, East, 7</li></ul>
+<p>Column A is Name, column B is City and column C is Amount. Apple appears three times (once as lower-case &quot;apple&quot;) and Banana twice, each time with a different City or Amount, so no two rows are exact copies.</p>
+<h2>Why UNIQUE doesn't work here</h2>
+<pre><code>=UNIQUE(A2:C8)</code></pre>
+<p>Result: all 7 rows. UNIQUE on a block treats the whole row as the thing to compare, and here every row differs somewhere. =UNIQUE(A2:A8) does remove the repeats, but you only get the names back, not the rest of the row. For more on what UNIQUE does, see <a href="/unique-function-google-sheets">UNIQUE in Google Sheets: Unique Values from Multiple Columns, Sorted, No Blanks</a></p>
+<h2>Method 1: SORTN (shortest)</h2>
+<pre><code>=SORTN(A2:C8,9^9,2,1,TRUE)</code></pre>
+<p>Result: Apple North 5, Banana South 3, Cherry East 4, Date East 7.</p>
+<p>How it works:</p>
+<ul><li>9^9 is just a very big number, meaning &quot;return as many rows as there are&quot;.</li><li>2 is the tie mode that removes duplicates: only the first row for each value is kept.</li><li>1 and TRUE mean &quot;judge by column 1 of the range (Name), sorted A to Z&quot;.</li></ul>
+<p>Two things to know. The result is sorted by the key column, not left in your original order. And the comparison ignores capital letters, so &quot;apple&quot; in row 4 counts as a repeat of Apple.</p>
+<h2>Method 2: FILTER and COUNTIFS (keeps the original order)</h2>
+<pre><code>=FILTER(A2:C8,COUNTIFS(A2:A8,A2:A8,ROW(A2:A8),&quot;&lt;=&quot;&amp;ROW(A2:A8))=1)</code></pre>
+<p>Result: Apple North 5, Banana South 3, Cherry East 4, Date East 7, in the order they first appear in your data.</p>
+<p>How it works: for each row, COUNTIFS counts how many rows so far (at or above this one) have the same name. That count is 1 only on the first occurrence, so FILTER keeps just those rows. COUNTIFS also ignores capital letters. To label the rows instead of filtering them, see <a href="/mark-first-occurrence-duplicates-google-sheets">Mark the First Occurrence and Number Duplicates in Google Sheets (Running Count)</a></p>
+<h2>Judge duplicates by a different column</h2>
+<p>To keep one row per City instead of per Name, point COUNTIFS at column B:</p>
+<pre><code>=FILTER(A2:C8,COUNTIFS(B2:B8,B2:B8,ROW(B2:B8),&quot;&lt;=&quot;&amp;ROW(B2:B8))=1)</code></pre>
+<p>Result: Apple North 5, Banana South 3, Cherry East 4. With SORTN, change the 1 to the column's position in the range: =SORTN(A2:C8,9^9,2,2,TRUE) judges by the second column and returns Cherry East 4, Apple North 5, Banana South 3 (sorted by City this time).</p>
+<h2>Judge duplicates by two columns</h2>
+<p>To treat rows as duplicates only when Name and City both match, add a second sort column to SORTN:</p>
+<pre><code>=SORTN(A2:C8,9^9,2,1,TRUE,2,TRUE)</code></pre>
+<p>Result: Apple North 5, Apple South 1, Banana North 6, Banana South 3, Cherry East 4, Date East 7. Only &quot;apple, North, 2&quot; is dropped, as a repeat of &quot;Apple, North&quot;.</p>
+<p>The same with FILTER, in the original order, adds a second pair to COUNTIFS:</p>
+<pre><code>=FILTER(A2:C8,COUNTIFS(A2:A8,A2:A8,B2:B8,B2:B8,ROW(A2:A8),&quot;&lt;=&quot;&amp;ROW(A2:A8))=1)</code></pre>
+<p>Result: Apple North 5, Banana South 3, Cherry East 4, Banana North 6, Apple South 1, Date East 7. More on several columns: <a href="/remove-duplicates-google-sheets-multiple-columns">Remove Duplicates in Google Sheets by Multiple Columns</a></p>
+<h2>Keep the last row instead of the first</h2>
+<p>Change &quot;&lt;=&quot; to &quot;&gt;=&quot; so each row counts itself and the rows below it:</p>
+<pre><code>=FILTER(A2:C8,COUNTIFS(A2:A8,A2:A8,ROW(A2:A8),&quot;&gt;=&quot;&amp;ROW(A2:A8))=1)</code></pre>
+<p>Result: Cherry East 4, Banana North 6, Apple South 1, Date East 7. If &quot;latest&quot; means the newest date rather than the lowest row, see <a href="/remove-duplicates-keep-latest-google-sheets">Remove Duplicates and Keep the Latest in Google Sheets</a></p>
+<h2>Keep the row with the highest value</h2>
+<p>SORTN keeps the first row it meets for each name, so sort the data the way you want first. To keep each name's row with the biggest Amount:</p>
+<pre><code>=SORTN(SORT(A2:C8,3,FALSE),9^9,2,1,TRUE)</code></pre>
+<p>Result: Apple North 5, Banana North 6, Cherry East 4, Date East 7. SORT puts the largest amounts first (column 3, descending), then SORTN keeps the top row for each name and sorts the result by name. Use TRUE instead of FALSE inside SORT to keep the smallest: =SORTN(SORT(A2:C8,3,TRUE),9^9,2,1,TRUE) returns Apple South 1, Banana South 3, Cherry East 4, Date East 7. To add the amounts up instead of picking one row, see <a href="/merge-duplicate-rows-sum-google-sheets">Merge Duplicate Rows and Sum Values in Google Sheets</a></p>
+<h2>A column that keeps growing</h2>
+<p>Open-ended ranges like A2:C include every empty row below your data, and those would come back as one blank row. Filter them out first:</p>
+<pre><code>=SORTN(FILTER(A2:C,A2:A&lt;&gt;&quot;&quot;),9^9,2,1,TRUE)</code></pre>
+<p>Result: Apple North 5, Banana South 3, Cherry East 4, Date East 7, and it picks up new rows as you add them. Put the formula on another tab or to the right of your data, with empty cells below it.</p>
+<h2>Case-sensitive version</h2>
+<p>Both methods above treat Apple and apple as the same. If capital letters matter, use EXACT inside MAP:</p>
+<pre><code>=FILTER(A2:C8,MAP(A2:A8,ROW(A2:A8),LAMBDA(v,r,SUMPRODUCT(EXACT(A2:A8,v)*(ROW(A2:A8)&lt;=r))))=1)</code></pre>
+<p>Result: Apple North 5, Banana South 3, apple North 2, Cherry East 4, Date East 7. Lower-case &quot;apple&quot; now survives as a value of its own.</p>
+<h2>Without a formula: the built-in tool</h2>
+<p>To delete the repeats in place:</p>
+<ol><li>Select the data, including the header row (A1:C8).</li><li>Data &gt; Data clean-up &gt; Remove duplicates.</li><li>Tick &quot;Data has header row&quot;.</li><li>Under &quot;Columns to analyse&quot;, untick everything except the column that decides what a duplicate is (here, Column A - Name).</li><li>Click Remove duplicates.</li></ol>
+<p>In our test it reported &quot;3 duplicate rows found and removed. 4 unique rows remain&quot;, leaving Apple North 5, Banana South 3, Cherry East 4 and Date East 7. It kept the first row for each name, deleted the others with all their columns, and also treated &quot;apple&quot; as a repeat of Apple. This changes your data, so work on a copy or be ready to press Ctrl+Z. It also removes all but the first blank row; if that matters, see <a href="/remove-duplicates-keep-blank-rows-google-sheets">Remove Duplicates but Keep Blank Rows in Google Sheets</a></p>
+<h2>Common questions</h2>
+<p>How do I remove duplicates based on one column in Google Sheets? Select the data, go to Data &gt; Data clean-up &gt; Remove duplicates and tick only that column. For a formula that leaves the original alone, use =SORTN(A2:C8,9^9,2,1,TRUE) or the FILTER and COUNTIFS version above.</p>
+<p>How do I get unique values in one column but return the whole row? UNIQUE can't do it on its own. Use SORTN with tie mode 2, which keeps the first full row for each value in the column you choose.</p>
+<p>Does SORTN remove duplicates case-sensitively? No. In our test it treated &quot;apple&quot; and &quot;Apple&quot; as the same value. Use the EXACT and MAP version for a case-sensitive result.</p>
+<p>For other duplicate jobs, start at <a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></p>
+<h2>When an add-on helps</h2>
+<p>Disclosure: Snakbacks, the publisher of this site, makes two free add-ons for Google Sheets and sells a paid upgrade.</p>
+<p>Duplicate Remover for Google Sheets™, our free add-on, lets you pick which columns decide what counts as a duplicate, so it handles &quot;duplicates based on one column&quot; without a formula. You choose whether to keep the first or the last copy and whether to ignore capital letters and extra spaces. Then it can highlight the extra rows, add a &quot;Duplicate?&quot; column, or copy them to a new sheet. It doesn't delete anything, so you can check before you remove. Install it free from the Google Workspace Marketplace: <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Duplicate Remover on the Marketplace</a>.</p>
+<p>Snakbacks publishes the Duplicate Remover and Fuzzy Match add-ons.</p>
+<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
+<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<div class="related"><h2 style="font-size:1.2rem;margin-top:0">More duplicates guides</h2><ul class="guide-list"><li><a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></li><li><a href="/remove-duplicates-google-sheets-multiple-columns">Remove Duplicates in Google Sheets by Multiple Columns</a></li><li><a href="/remove-duplicates-keep-latest-google-sheets">Remove Duplicates and Keep the Latest in Google Sheets</a></li><li><a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a></li></ul><p><a href="/guides">All guides</a></p></div>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a5fa0"/><rect x="12" y="14" width="26" height="9" rx="3" fill="#fff"/><rect x="12" y="28" width="26" height="9" rx="3" fill="#fff" opacity=".7"/><rect x="12" y="42" width="26" height="9" rx="3" fill="#fff" opacity=".45"/><rect x="42" y="28" width="12" height="9" rx="3" fill="#ffcf5f"/></svg><span>Snakbacks</span></a>
+<p class="muted">A small Australian studio making Google Sheets add-ons.</p>
+<p>info@snakbacks.com<br>PO Box 1400, Burpengary D.C. QLD 4505, Australia</p></div>
+<div><h2>Products</h2><ul>
+<li><a href="/fuzzy-match">Fuzzy Match</a></li><li><a href="/duplicate-remover">Duplicate Remover</a></li><li><a href="/pro">Snakbacks Pro</a></li></ul></div>
+<div><h2>Resources</h2><ul>
+<li><a href="/guides">Guides</a></li><li><a href="/fuzzy-match-tool">Free fuzzy match tool</a></li><li><a href="https://snakback.gumroad.com/l/fuzzy-formulas">Fuzzy Match Template</a></li><li><a href="https://snakback.gumroad.com/l/data-cleanup-kit">Data Cleanup Kit</a></li><li><a href="https://snakback.gumroad.com/l/levenshtein-starter">Levenshtein starter (free)</a></li></ul></div>
+<div><h2>Studio</h2><ul>
+<li><a href="/about">About</a></li><li><a href="/takeover">Add-on takeover</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="mailto:info@snakbacks.com">Contact</a></li></ul></div>
+</div>
+<p class="fine">Google Sheets, Google Workspace and Google Workspace Marketplace are trademarks of Google LLC. Snakbacks is not affiliated with or endorsed by Google. No tracking or analytics on this site.</p>
+</div></footer>
+</body>
+</html>

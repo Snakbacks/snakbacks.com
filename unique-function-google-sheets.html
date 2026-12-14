@@ -49,7 +49,7 @@
 <h2>UNIQUE on multiple columns</h2>
 <p>Give UNIQUE a range with several columns and it treats each whole row as the unit:</p>
 <pre><code>=UNIQUE(A2:B7)</code></pre>
-<p>This returns Acme East, Globex West, Initech East, Globex North, acme East. Acme East appears once because both columns match in rows 2 and 4. Globex appears twice because the regions differ. To get distinct values from each column separately, use one UNIQUE per column.</p>
+<p>This returns Acme East, Globex West, Initech East, Globex North, acme East. Acme East appears once because both columns match in rows 2 and 4. Globex appears twice because the regions differ. To get distinct values from each column separately, use one UNIQUE per column. To keep one full row for each value in a single column (unique by Name, but return the whole row), UNIQUE can't do it; use SORTN or FILTER instead: <a href="/remove-duplicates-based-on-one-column-google-sheets">Remove Duplicates Based on One Column in Google Sheets (Keep the Whole Row)</a></p>
 <h2>Unique values from multiple columns in one list</h2>
 <p>Sometimes you want every distinct value that appears anywhere in several columns, as a single list. TOCOL turns the block into one column first, and UNIQUE does the rest:</p>
 <pre><code>=UNIQUE(TOCOL(A2:B7,1))</code></pre>
