@@ -60,6 +60,7 @@
 <p>Select the whole block, for example A2:B4, and use a formula with no dollar signs on the first cell:</p>
 <pre><code>=AND(A2&lt;&gt;&quot;&quot;,COUNTIF($A$2:$B$100,A2)&gt;1)</code></pre>
 <p>Sample, row by row: Apple and Fig; Banana and apple; Fig and Date. Highlighted cells: A2 (Apple), B2 (Fig), B3 (apple), A4 (Fig). Banana and Date are unique.</p>
+<p>To check each row on its own instead (repeats across a row), lock the columns but not the row: =COUNTIF($B2:$H2,B2)&gt;1. More on that: <a href="/remove-duplicates-in-a-row-google-sheets">Remove Duplicates in a Row (Horizontally) in Google Sheets</a></p>
 <h3>Duplicate rows (the same combination across columns)</h3>
 <p>To flag a row only when several columns all match another row, use COUNTIFS. Select A2:B100:</p>
 <pre><code>=AND($A2&lt;&gt;&quot;&quot;,COUNTIFS($A$2:$A$100,$A2,$B$2:$B$100,$B2)&gt;1)</code></pre>

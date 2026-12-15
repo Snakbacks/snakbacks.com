@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remove Duplicates in a Row (Horizontally) in Google Sheets | Snakbacks</title>
+<meta name="description" content="To remove duplicates from a row in Google Sheets, use =UNIQUE(B2:H2,TRUE). The TRUE tells UNIQUE to compare columns instead of rows, so it returns each...">
+<link rel="canonical" href="https://www.snakbacks.com/remove-duplicates-in-a-row-google-sheets">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1a5fa0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snakbacks">
+<meta property="og:title" content="Remove Duplicates in a Row (Horizontally) in Google Sheets | Snakbacks">
+<meta property="og:description" content="To remove duplicates from a row in Google Sheets, use =UNIQUE(B2:H2,TRUE). The TRUE tells UNIQUE to compare columns instead of rows, so it returns each...">
+<meta property="og:url" content="https://www.snakbacks.com/remove-duplicates-in-a-row-google-sheets">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Remove Duplicates in a Row (Horizontally) in Google Sheets","author":{"@type":"Organization","name":"Snakbacks"},"publisher":{"@type":"Organization","name":"Snakbacks"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a5fa0"/><rect x="12" y="14" width="26" height="9" rx="3" fill="#fff"/><rect x="12" y="28" width="26" height="9" rx="3" fill="#fff" opacity=".7"/><rect x="12" y="42" width="26" height="9" rx="3" fill="#fff" opacity=".45"/><rect x="42" y="28" width="12" height="9" rx="3" fill="#ffcf5f"/></svg><span>Snakbacks</span></a>
+<nav aria-label="Main"><ul class="nav">
+<li><a href="/#products">Products</a></li>
+<li><a href="/guides" aria-current="page">Guides</a></li>
+<li><a href="/pro">Pro</a></li>
+<li><a href="/takeover">Takeover</a></li>
+<li><a href="/about">About</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<div class="wrap"><article class="page-head prose">
+<p class="crumbs"><a href="/">Home</a> / <a href="/guides">Guides</a> / <a href="/guides#duplicates">Duplicates</a></p>
+<h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">Remove Duplicates in a Row (Horizontally) in Google Sheets</h1>
+<p class="ailine">Written with AI assistance; tested in a real Google Sheet.</p>
+<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
+<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<p>To remove duplicates from a row in Google Sheets, use =UNIQUE(B2:H2,TRUE). The TRUE tells UNIQUE to compare columns instead of rows, so it returns each value in the row once, from left to right, and the result stays horizontal. Without the TRUE, UNIQUE treats the whole row as a single record and gives it back unchanged.</p>
+<p>This page also shows how to ignore capital letters, skip blank cells, sort the result, get the unique values of every row at once, count and highlight repeats across a row, and remove duplicate columns.</p>
+<h2>The sample data</h2>
+<p>Each row is a separate list, in B2:H4:</p>
+<ul><li>Row 2: Red, Blue, Red, Green, blue, Blue, Yellow</li><li>Row 3: 1, 2, 2, 3, 1, 4, 4</li><li>Row 4: Cat, Dog, Cat, (empty), Fish, (empty), Dog</li></ul>
+<p>Row 2 has Blue twice and a lower-case &quot;blue&quot;, so it shows what happens with capital letters. Row 4 has two empty cells.</p>
+<h2>Method 1: UNIQUE with by_column set to TRUE</h2>
+<pre><code>=UNIQUE(B2:H2,TRUE)</code></pre>
+<p>Result, across the row: Red, Blue, Green, blue, Yellow. On row 3, =UNIQUE(B3:H3,TRUE) returns 1, 2, 3, 4.</p>
+<p>The second argument of UNIQUE is by_column. Set to TRUE, UNIQUE compares each column of the range with the others, and for a single row each column is one cell. The first copy of each value is kept and the order is left as it was. The full form is UNIQUE(range, [by_column], [exactly_once]); more on it here: <a href="/unique-function-google-sheets">UNIQUE in Google Sheets: Unique Values from Multiple Columns, Sorted, No Blanks</a></p>
+<p>Put the formula somewhere with enough empty cells to its right, or it shows #REF! instead of spilling.</p>
+<h2>Method 2: TRANSPOSE (the older way)</h2>
+<pre><code>=TRANSPOSE(UNIQUE(TRANSPOSE(B2:H2)))</code></pre>
+<p>Result: Red, Blue, Green, blue, Yellow, the same as Method 1. The inner TRANSPOSE turns the row into a column, UNIQUE removes the repeats, and the outer TRANSPOSE turns it back into a row. It works, but Method 1 is shorter.</p>
+<p>If you want the unique values as a column instead, leave off the outer TRANSPOSE, or use =UNIQUE(TOCOL(B2:H2)).</p>
+<h2>Ignore capital letters</h2>
+<p>UNIQUE is case-sensitive, which is why &quot;blue&quot; survived in Method 1. To treat Blue and blue as the same, compare lower-case copies:</p>
+<pre><code>=ARRAYFORMULA(UNIQUE(LOWER(B2:H2),TRUE))</code></pre>
+<p>Result: red, blue, green, yellow. The values come back in lower case. Keep the ARRAYFORMULA: LOWER on a range needs it to work on every cell.</p>
+<h2>Skip blank cells</h2>
+<p>On row 4, =UNIQUE(B4:H4,TRUE) returns Cat, Dog, an empty cell, Fish. The two empty cells count as one more &quot;value&quot;. To leave blanks out, filter them first:</p>
+<pre><code>=UNIQUE(FILTER(B4:H4,B4:H4&lt;&gt;&quot;&quot;),TRUE)</code></pre>
+<p>Result: Cat, Dog, Fish. A shorter version that does the same: =TOROW(UNIQUE(TOCOL(B4:H4,1))). The 1 in TOCOL means &quot;ignore blanks&quot;, and TOROW turns the result back into a row.</p>
+<h2>Sort the result</h2>
+<pre><code>=TOROW(SORT(UNIQUE(TOCOL(B2:H2,1))))</code></pre>
+<p>Result: Blue, blue, Green, Red, Yellow, A to Z across the row. SORT needs a column, so TOCOL turns the row into one first and TOROW turns it back.</p>
+<h2>Every row at once</h2>
+<p>To get the unique values of each row in a block, one result per row, use BYROW with TEXTJOIN:</p>
+<pre><code>=BYROW(B2:H4,LAMBDA(r,TEXTJOIN(&quot;, &quot;,TRUE,UNIQUE(r,TRUE))))</code></pre>
+<p>Result, down the column:</p>
+<ul><li>Red, Blue, Green, blue, Yellow</li><li>1, 2, 3, 4</li><li>Cat, Dog, Fish</li></ul>
+<p>Each row's unique values are joined into one cell with a comma between them. TEXTJOIN's TRUE skips the empty cells, so row 4 has no blank entry. If the repeats are inside one cell (a comma-separated list) rather than across cells, see <a href="/remove-duplicates-within-a-cell-google-sheets">Remove Duplicates Within a Cell in Google Sheets (Comma-Separated Lists)</a></p>
+<h2>Count the duplicates in a row</h2>
+<p>Count the different values in the row:</p>
+<pre><code>=COUNTUNIQUE(B2:H2)</code></pre>
+<p>Result: 5. COUNTUNIQUE is case-sensitive like UNIQUE, so Blue and blue count separately. For a count that ignores case, =ARRAYFORMULA(COUNTUNIQUE(LOWER(B2:H2))) returns 4.</p>
+<p>Count the extra copies (cells that repeat an earlier value):</p>
+<pre><code>=COUNTA(B2:H2)-COUNTUNIQUE(B2:H2)</code></pre>
+<p>Result: 2 (the second Red and the second Blue). To check whether a row has any repeats at all, =COUNTUNIQUE(B2:H2)&lt;COUNTA(B2:H2) returns TRUE.</p>
+<p>To get that count for every row in one formula:</p>
+<pre><code>=BYROW(B2:H4,LAMBDA(r,COUNTA(r)-COUNTUNIQUE(r)))</code></pre>
+<p>Result: 2, 3, 2. More ways to count duplicates: <a href="/count-duplicates-google-sheets">How to Count Duplicates in Google Sheets (COUNTIF, COUNTUNIQUE, QUERY)</a></p>
+<h2>Highlight duplicates in a row</h2>
+<p>To colour every cell whose value appears more than once in its own row:</p>
+<ol><li>Select the rows, here B2:H4.</li><li>Format &gt; Conditional formatting.</li><li>Under &quot;Format cells if&quot;, choose &quot;Custom formula is&quot; and enter:</li></ol>
+<pre><code>=COUNTIF($B2:$H2,B2)&gt;1</code></pre>
+<ol><li>Pick a colour and click Done.</li></ol>
+<p>In our test this highlighted Red, Blue, Red, blue and Blue in row 2 (not Green or Yellow), 1, 2, 2, 1, 4 and 4 in row 3 (not 3), and Cat, Dog, Cat and Dog in row 4. Fish and the empty cells stayed plain. The dollar signs lock the columns but not the row, so each row is checked on its own. COUNTIF ignores capital letters, which is why &quot;blue&quot; is highlighted here even though UNIQUE keeps it. More highlighting rules: <a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a></p>
+<h2>Remove duplicate columns</h2>
+<p>The same by_column setting removes whole columns that repeat. With months in J1:M1 (Jan, Feb, Jan, Mar) and amounts in J2:M2 (10, 20, 10, 30):</p>
+<pre><code>=UNIQUE(J1:M2,TRUE)</code></pre>
+<p>Result: three columns, Jan 10, Feb 20 and Mar 30. The second Jan column is dropped because both its cells match the first. A column is only a duplicate when every cell in it matches.</p>
+<h2>What about the built-in tool?</h2>
+<p>Data &gt; Data clean-up &gt; Remove duplicates compares rows, not cells within a row. In our test, running it on B2:H2 alone left the row unchanged. To clean a row in place, use one of the formulas above, then copy the result and paste it back with Edit &gt; Paste special &gt; Values only.</p>
+<h2>Common questions</h2>
+<p>How do I remove duplicates in a row in Google Sheets? Use =UNIQUE(B2:H2,TRUE). The TRUE makes UNIQUE compare across the row, and the result stays horizontal.</p>
+<p>Why does UNIQUE return my whole row unchanged? Without the second argument, UNIQUE compares whole rows, and a single row is never a repeat of itself. Add TRUE as the second argument.</p>
+<p>How do I find duplicates across a row instead of down a column? Use =COUNTIF($B2:$H2,B2)&gt;1 as a conditional formatting rule, or =COUNTA(B2:H2)-COUNTUNIQUE(B2:H2) to count them.</p>
+<p>For duplicates down a column or across whole rows, start at <a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></p>
+<h2>When an add-on helps</h2>
+<p>Disclosure: Snakbacks, the publisher of this site, makes two free add-ons for Google Sheets and sells a paid upgrade.</p>
+<p>Duplicate Remover for Google Sheets™, our free add-on, works on whole rows: it finds rows that repeat other rows, judged by the columns you choose. It doesn't remove repeated values within a single row, so for this job the formulas above are the right tool. If your data is a list down a column instead, the add-on can highlight the duplicate rows, add a &quot;Duplicate?&quot; column, or copy them to a new sheet, without deleting anything: <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Duplicate Remover on the Marketplace</a>.</p>
+<p>Snakbacks publishes the Duplicate Remover and Fuzzy Match add-ons.</p>
+<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
+<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<div class="related"><h2 style="font-size:1.2rem;margin-top:0">More duplicates guides</h2><ul class="guide-list"><li><a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></li><li><a href="/remove-duplicates-google-sheets-multiple-columns">Remove Duplicates in Google Sheets by Multiple Columns</a></li><li><a href="/remove-duplicates-keep-latest-google-sheets">Remove Duplicates and Keep the Latest in Google Sheets</a></li><li><a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a></li></ul><p><a href="/guides">All guides</a></p></div>
+</article></div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a5fa0"/><rect x="12" y="14" width="26" height="9" rx="3" fill="#fff"/><rect x="12" y="28" width="26" height="9" rx="3" fill="#fff" opacity=".7"/><rect x="12" y="42" width="26" height="9" rx="3" fill="#fff" opacity=".45"/><rect x="42" y="28" width="12" height="9" rx="3" fill="#ffcf5f"/></svg><span>Snakbacks</span></a>
+<p class="muted">A small Australian studio making Google Sheets add-ons.</p>
+<p>info@snakbacks.com<br>PO Box 1400, Burpengary D.C. QLD 4505, Australia</p></div>
+<div><h2>Products</h2><ul>
+<li><a href="/fuzzy-match">Fuzzy Match</a></li><li><a href="/duplicate-remover">Duplicate Remover</a></li><li><a href="/pro">Snakbacks Pro</a></li></ul></div>
+<div><h2>Resources</h2><ul>
+<li><a href="/guides">Guides</a></li><li><a href="/fuzzy-match-tool">Free fuzzy match tool</a></li><li><a href="https://snakback.gumroad.com/l/fuzzy-formulas">Fuzzy Match Template</a></li><li><a href="https://snakback.gumroad.com/l/data-cleanup-kit">Data Cleanup Kit</a></li><li><a href="https://snakback.gumroad.com/l/levenshtein-starter">Levenshtein starter (free)</a></li></ul></div>
+<div><h2>Studio</h2><ul>
+<li><a href="/about">About</a></li><li><a href="/takeover">Add-on takeover</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="mailto:info@snakbacks.com">Contact</a></li></ul></div>
+</div>
+<p class="fine">Google Sheets, Google Workspace and Google Workspace Marketplace are trademarks of Google LLC. Snakbacks is not affiliated with or endorsed by Google. No tracking or analytics on this site.</p>
+</div></footer>
+</body>
+</html>

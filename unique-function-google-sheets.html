@@ -59,7 +59,7 @@
 <pre><code>=SORT(UNIQUE(TOCOL(A2:B100,1)))</code></pre>
 <p>You may also see the array form =UNIQUE({A2:A7;B2:B7}), which stacks the columns with a semicolon. It gives the same result on exact ranges, but with open ranges such as A2:A100 it keeps an empty row between the stacked columns, so the TOCOL version is easier.</p>
 <h2>The optional arguments</h2>
-<p>The full form is UNIQUE(range, [by_column], [exactly_once]). by_column set to TRUE compares columns instead of rows, which is rarely needed. exactly_once set to TRUE returns only values that appear a single time in the data, dropping anything repeated:</p>
+<p>The full form is UNIQUE(range, [by_column], [exactly_once]). by_column set to TRUE compares columns instead of rows, which is what you need to remove duplicates across a row: <a href="/remove-duplicates-in-a-row-google-sheets">Remove Duplicates in a Row (Horizontally) in Google Sheets</a> exactly_once set to TRUE returns only values that appear a single time in the data, dropping anything repeated:</p>
 <pre><code>=UNIQUE(A2:A7,FALSE,TRUE)</code></pre>
 <p>On the sample, this returns Initech and acme. Initech appears once, and lower-case &quot;acme&quot; also counts as appearing once, because UNIQUE treats it as different from &quot;Acme&quot;. Use it to find one-off entries, and lower-case the range first if capitals should not matter. On two columns, =UNIQUE(A2:B7,FALSE,TRUE) returns the rows that occur exactly once: Globex West, Initech East, Globex North and acme East. To delete both copies of a duplicate from the sheet itself, see <a href="/remove-both-duplicates-google-sheets">Remove Both Duplicates in Google Sheets (Delete the Original Too)</a></p>
 <h2>Sorted unique list</h2>
