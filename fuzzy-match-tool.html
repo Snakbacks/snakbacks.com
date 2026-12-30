@@ -34,7 +34,7 @@
 <div class="wrap"><div class="page-head"><p class="crumbs"><a href="/">Home</a> / Free fuzzy match tool</p>
 <h1 style="font-size:clamp(1.8rem,5vw,2.7rem)">Free online fuzzy match tool</h1>
 <p class="lede">Paste two lists and match each messy value to the closest name in a clean list, despite typos, capitals, punctuation and word order. No sign-up.</p>
-<ul class="trust"><li>Runs in your browser: nothing is uploaded</li><li>Up to 10,000 lines per list</li><li>Same engine as our Google Sheets add-on</li></ul></div>
+<ul class="trust"><li>Runs in your browser: nothing is uploaded</li><li>Up to 10,000 lines per list</li><li>Same scoring as our Google Sheets add-on</li></ul></div>
 <section class="tool" style="padding-top:18px" aria-label="Fuzzy match tool">
 <div class="tool-grid">
 <div><label for="ft-values"><strong>1. Values to match</strong> <span class="muted small">(the messy list, one per line)</span></label>
@@ -58,12 +58,12 @@
 <div class="row" style="margin-bottom:12px"><button id="ft-copy" class="btn small" type="button">Copy matches column</button><button id="ft-csv" class="btn small ghost" type="button">Download CSV</button></div>
 <div class="sheet"><div class="scroll ft-scroll"><table><thead><tr><th></th><th>Value</th><th>Match</th><th>Score</th><th>Result</th></tr></thead><tbody id="ft-body"></tbody></table></div></div>
 <p id="ft-more" class="muted small" hidden></p>
-<div class="note" style="margin-top:22px"><p><strong>Doing this every week?</strong> The free <a href="/fuzzy-match">Fuzzy Match add-on</a> does the same matching inside Google Sheets with one formula, and updates when your data changes: <code id="ft-formula">=FUZZYMATCH(A2:A, Clean!A2:A, 0.8)</code> <a href="https://workspace.google.com/marketplace/app/fuzzy_match_fuzzy_vlookup_for_google_she/250583114112">Get it on the Marketplace</a>.</p></div>
+<div class="note" style="margin-top:22px"><p><strong>Doing this every week?</strong> The free <a href="/fuzzy-match">Fuzzy Match add-on</a> uses the same scoring inside Google Sheets with one formula, and updates when your data changes: <code id="ft-formula">=FUZZYMATCH(A2:A, Clean!A2:A, 0.8)</code> <a href="https://workspace.google.com/marketplace/app/fuzzy_match_fuzzy_vlookup_for_google_she/250583114112">Get it on the Marketplace</a>.</p></div>
 </div>
 </section>
 <section style="padding-top:6px"><div class="prose">
 <h2>How the matching works</h2>
-<p>Both lists are cleaned first: capitals, accents and punctuation are ignored, so "ACME Pty. Ltd" and "Acme Pty Ltd" are treated as the same. Exact matches are found straight away. For everything else, each value gets a similarity score from 0 (nothing alike) to 1 (identical) against every name in the clean list, and the best one wins if it reaches your threshold.</p>
+<p>Both lists are cleaned first: capitals, accents and punctuation are ignored, so "ACME Pty. Ltd" and "Acme Pty Ltd" are treated as the same. Initials are joined up too, so "U.S.A." matches "USA" and "J. R. Smith" matches "JR Smith". (The add-on doesn't join initials yet, so its results can differ for names like these.) Exact matches are found straight away. For everything else, each value gets a similarity score from 0 (nothing alike) to 1 (identical) against every name in the clean list, and the best one wins if it reaches your threshold.</p>
 <p>The score is the highest of three measures: Jaro-Winkler similarity on the whole text (good at typos like "Inytech" and "Initech"), the same on the words sorted alphabetically (so "Corp Umbrella" matches "Umbrella Corp"), and how many whole words the two share.</p>
 <p>To keep big lists fast, names of very different lengths are skipped at high thresholds, exactly as in the add-on. So "Globex" only matches "Globex Corporation" at a threshold of 0.65 or lower; the tool tells you when that happens.</p>
 <h2>Check the borderline matches</h2>
