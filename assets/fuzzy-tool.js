@@ -1,14 +1,24 @@
 /* Snakbacks free fuzzy match tool. Runs entirely in the browser: nothing is uploaded or stored.
-   The matching engine below is copied from the Fuzzy Match add-on (addon-fuzzy/v4-menu/Code.gs),
-   so results are the same as =FUZZYMATCH(values, lookup, threshold) in Google Sheets. */
+   The scoring below is copied from the Fuzzy Match add-on (addon-fuzzy/v4-menu/Code.gs), with one addition
+   (30 Dec 2026): joinInitials(), so "U.S.A." equals "USA". The add-on does not do that, so results can differ from
+   =FUZZYMATCH(values, lookup, threshold) when a name contains initials. */
 (function () {
   'use strict';
 
-  // ---------- engine (same as the add-on) ----------
+  // ---------- engine (the add-on's, plus joinInitials) ----------
+  /* Joins runs of single letters: "u s a" -> "usa", "j r smith" -> "jr smith". Digits and lone letters are left alone. */
+  function joinInitials(s) {
+    return s.replace(/(^| )([a-z](?: [a-z])+)(?= |$)/g, function (m, lead, run) { return lead + run.replace(/ /g, ''); });
+  }
   function prep(v) {
     var s = String(v == null ? '' : v).toLowerCase()
       .normalize('NFD').replace(/[̀-ͯ]/g, '')
       .replace(/[^a-z0-9]+/g, ' ').trim();
+    var p = form(joinInitials(s));
+    p.plain = p.norm === s ? null : form(s); // the add-on's own version, kept so joining never lowers a score
+    return p;
+  }
+  function form(s) {
     var tokens = s ? s.split(' ') : [];
     return { norm: s, tokens: tokens, sorted: tokens.slice().sort().join(' ') };
   }
@@ -46,6 +56,10 @@
   function scorePrepared(p, q) {
     if (!p.norm || !q.norm) return 0;
     if (p.norm === q.norm) return 1;
+    var joined = similarity(p, q);
+    return p.plain || q.plain ? Math.max(joined, similarity(p.plain || p, q.plain || q)) : joined;
+  }
+  function similarity(p, q) {
     return Math.max(jaroWinkler(p.norm, q.norm), jaroWinkler(p.sorted, q.sorted), tokenSet(p.tokens, q.tokens));
   }
   /* Best candidate: {i, score, exact}. i = -1 when nothing reaches th; near/nearScore hold the closest one. */
