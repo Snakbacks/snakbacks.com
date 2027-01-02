@@ -100,15 +100,11 @@
 <p>Wrap the range in TOCOL with 1 as the second argument, =UNIQUE(TOCOL(A2:A100,1)), or filter the blanks out first, =UNIQUE(FILTER(A2:A100,A2:A100&lt;&gt;&quot;&quot;)). Both return only the filled values.</p>
 <h3>How do I filter unique values in Google Sheets?</h3>
 <p>Combine FILTER and UNIQUE. FILTER picks the rows that meet your condition and UNIQUE removes the repeats: =UNIQUE(FILTER(A2:A7,B2:B7=&quot;East&quot;)). To remove duplicates from the sheet itself rather than build a list, see <a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></p>
-<h2>When an add-on or script pack helps</h2>
-<p>Disclosure: Snakbacks, the publisher of this site, sells a paid script pack and makes two free add-ons for Google Sheets.</p>
-<p>Everything above needs nothing but Google Sheets. For near-duplicates that UNIQUE keeps separate, the Data Cleanup Kit for Google Sheets (US$15, no add-on install): <a href="https://snakback.gumroad.com/l/data-cleanup-kit">snakback.gumroad.com/l/data-cleanup-kit</a> groups them with FUZZYDUPES, and adds ready-made tabs for merging and summing, keeping the latest row, comparing lists, splitting names and cleaning text.</p>
-<p>Our free add-on Fuzzy Match is now on the Google Workspace Marketplace: <a href="https://workspace.google.com/marketplace/app/fuzzy_match_fuzzy_vlookup_for_google_she/250583114112">Fuzzy Match on the Marketplace</a>. Duplicate Remover is now on the Marketplace too: <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Duplicate Remover on the Marketplace</a>.</p>
-<p>Snakbacks publishes the Duplicate Remover and Fuzzy Match add-ons.</p>
-<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<aside class="callout dedupe" aria-label="From Snakbacks"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
 <p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
-<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
-<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<p>UNIQUE gives you a clean copy. To see which rows were the repeats instead, this marks or highlights them in your original data.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p>
+<p class="muted small">Snakbacks, which publishes this guide, makes this add-on.</p></div></aside>
 <div class="related"><h2 style="font-size:1.2rem;margin-top:0">More duplicates guides</h2><ul class="guide-list"><li><a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></li><li><a href="/remove-duplicates-google-sheets-multiple-columns">Remove Duplicates in Google Sheets by Multiple Columns</a></li><li><a href="/remove-duplicates-keep-latest-google-sheets">Remove Duplicates and Keep the Latest in Google Sheets</a></li><li><a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a></li></ul><p><a href="/guides">All guides</a></p></div>
 </article></div>
 </main>

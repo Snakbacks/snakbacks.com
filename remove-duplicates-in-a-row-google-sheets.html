@@ -98,14 +98,11 @@
 <p>Why does UNIQUE return my whole row unchanged? Without the second argument, UNIQUE compares whole rows, and a single row is never a repeat of itself. Add TRUE as the second argument.</p>
 <p>How do I find duplicates across a row instead of down a column? Use =COUNTIF($B2:$H2,B2)&gt;1 as a conditional formatting rule, or =COUNTA(B2:H2)-COUNTUNIQUE(B2:H2) to count them.</p>
 <p>For duplicates down a column or across whole rows, start at <a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></p>
-<h2>When an add-on helps</h2>
-<p>Disclosure: Snakbacks, the publisher of this site, makes two free add-ons for Google Sheets and sells a paid upgrade.</p>
-<p>Duplicate Remover for Google Sheets™, our free add-on, works on whole rows: it finds rows that repeat other rows, judged by the columns you choose. It doesn't remove repeated values within a single row, so for this job the formulas above are the right tool. If your data is a list down a column instead, the add-on can highlight the duplicate rows, add a &quot;Duplicate?&quot; column, or copy them to a new sheet, without deleting anything: <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Duplicate Remover on the Marketplace</a>.</p>
-<p>Snakbacks publishes the Duplicate Remover and Fuzzy Match add-ons.</p>
-<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<aside class="callout dedupe" aria-label="From Snakbacks"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
 <p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
-<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
-<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<p>This compares whole rows with each other, so it won't remove repeats inside a single row. Use the formulas above for that, and the add-on for a list that runs down a column.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p>
+<p class="muted small">Snakbacks, which publishes this guide, makes this add-on.</p></div></aside>
 <div class="related"><h2 style="font-size:1.2rem;margin-top:0">More duplicates guides</h2><ul class="guide-list"><li><a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></li><li><a href="/remove-duplicates-google-sheets-multiple-columns">Remove Duplicates in Google Sheets by Multiple Columns</a></li><li><a href="/remove-duplicates-keep-latest-google-sheets">Remove Duplicates and Keep the Latest in Google Sheets</a></li><li><a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a></li></ul><p><a href="/guides">All guides</a></p></div>
 </article></div>
 </main>

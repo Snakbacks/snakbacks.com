@@ -96,14 +96,11 @@
 <p>How do I remove duplicate words in a cell in Google Sheets? Split on a space instead of a comma: =TEXTJOIN(&quot; &quot;,TRUE,UNIQUE(TOCOL(SPLIT(A5,&quot; &quot;)))) turns &quot;the cat the hat&quot; into &quot;the cat hat&quot;.</p>
 <p>Why does my formula return only the first item? TRIM, LOWER and similar functions return a single value unless they run inside ARRAYFORMULA. Wrap the whole formula in ARRAYFORMULA.</p>
 <p>Can the built-in Remove duplicates tool clean up a single cell? No. Data &gt; Data cleanup &gt; Remove duplicates compares whole cells across rows, so it never looks at the items inside one cell. To remove duplicate rows, see <a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></p>
-<h2>When an add-on helps</h2>
-<p>Disclosure: Snakbacks, the publisher of this site, makes two free add-ons for Google Sheets and sells a paid upgrade.</p>
-<p>For this job the formulas above are the right tool. Our free Duplicate Remover add-on works on whole rows (it highlights repeated rows, adds a &quot;Duplicate?&quot; column, or copies the repeats to a new sheet), so it does not clean up the items inside one cell. If your repeats are whole rows rather than items in a cell, it is free on the Google Workspace Marketplace: <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Duplicate Remover on the Marketplace</a>.</p>
-<p>Snakbacks publishes the Duplicate Remover and Fuzzy Match add-ons.</p>
-<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<aside class="callout dedupe" aria-label="From Snakbacks"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
 <p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
-<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
-<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<p>This works on whole rows, so it won't clean up items inside one cell. Use the formulas above for that, and the add-on when entire rows repeat.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p>
+<p class="muted small">Snakbacks, which publishes this guide, makes this add-on.</p></div></aside>
 <div class="related"><h2 style="font-size:1.2rem;margin-top:0">More duplicates guides</h2><ul class="guide-list"><li><a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></li><li><a href="/remove-duplicates-google-sheets-multiple-columns">Remove Duplicates in Google Sheets by Multiple Columns</a></li><li><a href="/remove-duplicates-keep-latest-google-sheets">Remove Duplicates and Keep the Latest in Google Sheets</a></li><li><a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a></li></ul><p><a href="/guides">All guides</a></p></div>
 </article></div>
 </main>

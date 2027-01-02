@@ -94,14 +94,11 @@
 <p>How do I number duplicates in Google Sheets? Fill =COUNTIF($A$2:A2,A2) down. It gives 1 for the first copy, 2 for the second and so on. For the whole column in one formula, use the ARRAYFORMULA and COUNTIFS version above.</p>
 <p>Why does my running count treat &quot;Apple&quot; and &quot;apple&quot; as the same? COUNTIF and COUNTIFS ignore capital letters. Use =SUMPRODUCT(--EXACT($A$2:A2,A2)) for a case-sensitive count.</p>
 <p>To remove the extra copies once they are marked, see <a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></p>
-<h2>When an add-on helps</h2>
-<p>Disclosure: Snakbacks, the publisher of this site, makes two free add-ons for Google Sheets and sells a paid upgrade.</p>
-<p>Duplicate Remover for Google Sheets™, our free add-on, has a Mark option that does the &quot;First / Duplicate&quot; job without a formula. It adds a &quot;Duplicate?&quot; column to the right of your data and writes Duplicate on every extra copy and Unique on the rest. You choose which columns to compare, whether to keep the first or the last copy, and whether to ignore capital letters and extra spaces. It writes plain text, so the labels don't change when you add rows later; run it again after adding data. Install it free from the Google Workspace Marketplace: <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Duplicate Remover on the Marketplace</a>.</p>
-<p>Snakbacks publishes the Duplicate Remover and Fuzzy Match add-ons.</p>
-<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<aside class="callout dedupe" aria-label="From Snakbacks"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
 <p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
-<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
-<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<p>Its Mark option does this without a formula: a "Duplicate?" column with Unique or Duplicate on each row. The labels are plain text, so run it again after adding data.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p>
+<p class="muted small">Snakbacks, which publishes this guide, makes this add-on.</p></div></aside>
 <div class="related"><h2 style="font-size:1.2rem;margin-top:0">More duplicates guides</h2><ul class="guide-list"><li><a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></li><li><a href="/remove-duplicates-google-sheets-multiple-columns">Remove Duplicates in Google Sheets by Multiple Columns</a></li><li><a href="/remove-duplicates-keep-latest-google-sheets">Remove Duplicates and Keep the Latest in Google Sheets</a></li><li><a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a></li></ul><p><a href="/guides">All guides</a></p></div>
 </article></div>
 </main>

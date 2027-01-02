@@ -79,16 +79,11 @@
 <p>Exact mode needs the text to be identical. &quot;Initech &quot; with a trailing space, or &quot;Inytech&quot; with a typo, comes back as Not found. Trimming fixes spaces:</p>
 <pre><code>=XLOOKUP(TRIM(A2),$D$2:$D$5,$E$2:$E$5,&quot;Not found&quot;)</code></pre>
 <p>Wildcards help when one string sits inside another. Neither fixes typos, swapped words or different spellings, because there is no similarity setting in XLOOKUP. For that you match by similarity: <a href="/match-names-with-typos-google-sheets">Match Names with Typos in Google Sheets (Fuzzy Name Matching)</a></p>
-<h2>When an add-on or script pack helps</h2>
-<p>Disclosure: Snakbacks, the publisher of this site, sells a paid script pack and makes two free add-ons for Google Sheets.</p>
-<p>If your search values are typos or spelling variants of the master list, the Fuzzy Match Template for Google Sheets (US$9, no add-on install): <a href="https://snakback.gumroad.com/l/fuzzy-formulas">snakback.gumroad.com/l/fuzzy-formulas</a> adds FUZZYLOOKUP(values, lookup, return_range, [threshold]) and FUZZYSCORE(a, b), pasted into your sheet once, with a 30-day refund if it does not help. Everything else on this page needs only the free formulas above.</p>
-<p>Our free add-on Fuzzy Match is now on the Google Workspace Marketplace: <a href="https://workspace.google.com/marketplace/app/fuzzy_match_fuzzy_vlookup_for_google_she/250583114112">Fuzzy Match on the Marketplace</a>. Duplicate Remover is now on the Marketplace too: <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Duplicate Remover on the Marketplace</a>.</p>
-<p>Tip: after installing, open Extensions &gt; Fuzzy Match &gt; How to use once in each new spreadsheet. Until you do, its formulas can show #NAME?.</p>
-<p>Snakbacks publishes the Duplicate Remover and Fuzzy Match add-ons.</p>
-<aside class="callout" aria-label="Free add-on"><img src="/assets/fuzzy-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<aside class="callout" aria-label="From Snakbacks"><img src="/assets/fuzzy-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
 <p><span class="t">Fuzzy Match</span> <span class="tag">Free add-on</span></p>
-<p>Match messy text to a clean list despite typos, case, punctuation or word order, with the formulas FUZZYMATCH, FUZZYLOOKUP and FUZZYSCORE.</p>
-<p><a href="/fuzzy-match">About Fuzzy Match</a> &middot; <a href="https://workspace.google.com/marketplace/app/fuzzy_match_fuzzy_vlookup_for_google_she/250583114112">Get it on the Marketplace</a> &middot; <a href="/fuzzy-match-tool">Try it online, free</a></p></div></aside>
+<p>XLOOKUP needs the text to be identical. If yours has typos or spelling variants, <code>FUZZYLOOKUP</code> finds the closest row and returns any column from it.</p>
+<p><a href="/fuzzy-match">About Fuzzy Match</a> &middot; <a href="https://workspace.google.com/marketplace/app/fuzzy_match_fuzzy_vlookup_for_google_she/250583114112">Get it on the Marketplace</a> &middot; <a href="/fuzzy-match-tool">Try it online, free</a></p>
+<p class="muted small">Snakbacks, which publishes this guide, makes this add-on.</p></div></aside>
 <div class="related"><h2 style="font-size:1.2rem;margin-top:0">More lookups and matching guides</h2><ul class="guide-list"><li><a href="/vlookup-na-error-google-sheets">VLOOKUP Returns #N/A in Google Sheets: Causes and Fixes</a></li><li><a href="/vlookup-partial-match-google-sheets">Partial Match in Google Sheets: VLOOKUP, XLOOKUP and Contains (Wildcards)</a></li><li><a href="/index-match-google-sheets">INDEX MATCH in Google Sheets: Syntax, Examples, vs VLOOKUP</a></li><li><a href="/case-insensitive-match-google-sheets">Case-Sensitive and Case-Insensitive Match in Google Sheets</a></li></ul><p><a href="/guides">All guides</a></p></div>
 </article></div>
 </main>

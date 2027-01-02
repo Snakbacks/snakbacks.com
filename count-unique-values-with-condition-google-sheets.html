@@ -97,14 +97,11 @@
 <p>How do I count unique values with an OR condition? Use COUNTUNIQUE with FILTER and add the tests: =COUNTUNIQUE(FILTER(B2:B9,(A2:A9=&quot;East&quot;)+(A2:A9=&quot;North&quot;))). Wrap the FILTER in IFNA if it might match nothing.</p>
 <p>Why does my unique count show 1 when nothing matches? COUNTUNIQUE is counting FILTER's #N/A error. Use =COUNTUNIQUE(IFNA(FILTER(...))) or switch to COUNTUNIQUEIFS.</p>
 <p>For counting repeats rather than distinct values, see <a href="/count-duplicates-google-sheets">How to Count Duplicates in Google Sheets (COUNTIF, COUNTUNIQUE, QUERY)</a>. To list the unique values instead of counting them, see <a href="/unique-function-google-sheets">UNIQUE in Google Sheets: Unique Values from Multiple Columns, Sorted, No Blanks</a></p>
-<h2>When an add-on helps</h2>
-<p>Disclosure: Snakbacks, the publisher of this site, makes two free add-ons for Google Sheets and sells a paid upgrade.</p>
-<p>The formulas above are all you need to count. If case and stray spaces are giving you extra &quot;unique&quot; values, Duplicate Remover for Google Sheets™, our free add-on, finds repeated rows on the columns you choose while ignoring case and extra spaces, and lets you highlight them, mark them in a column or copy them to a new sheet before you clean up. Install it free from the Google Workspace Marketplace: <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Duplicate Remover on the Marketplace</a>.</p>
-<p>Snakbacks publishes the Duplicate Remover and Fuzzy Match add-ons.</p>
-<aside class="callout dedupe" aria-label="Free add-on"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
+<aside class="callout dedupe" aria-label="From Snakbacks"><img src="/assets/dedupe-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
 <p><span class="t">Duplicate Remover</span> <span class="tag">Free add-on</span></p>
-<p>Highlight duplicate rows, add a "Duplicate?" column, or copy the repeats to a new sheet, from the Extensions menu. No sidebar and no formulas to write. Optional <a href="/pro">Pro</a> also finds near-duplicates ("Acme Pty Ltd" vs "ACME Pty. Ltd"), merges duplicate rows and compares two sheets.</p>
-<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p></div></aside>
+<p>If capitals and stray spaces are giving you extra "unique" values, it finds those repeated rows so you can clean them up before you count.</p>
+<p><a href="/duplicate-remover">About Duplicate Remover</a> &middot; <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Get it on the Marketplace</a></p>
+<p class="muted small">Snakbacks, which publishes this guide, makes this add-on.</p></div></aside>
 <div class="related"><h2 style="font-size:1.2rem;margin-top:0">More duplicates guides</h2><ul class="guide-list"><li><a href="/remove-duplicates-google-sheets">How to Remove Duplicates in Google Sheets: 5 Ways</a></li><li><a href="/remove-duplicates-google-sheets-multiple-columns">Remove Duplicates in Google Sheets by Multiple Columns</a></li><li><a href="/remove-duplicates-keep-latest-google-sheets">Remove Duplicates and Keep the Latest in Google Sheets</a></li><li><a href="/highlight-duplicates-google-sheets">How to Highlight Duplicates in Google Sheets (Formulas)</a></li></ul><p><a href="/guides">All guides</a></p></div>
 </article></div>
 </main>

@@ -79,15 +79,11 @@
 <p>One surprise from testing: when comparing, Sheets treats a non-breaking space like an ordinary space. &quot;John&quot; + CHAR(160) + &quot;Smith&quot; does match &quot;John Smith&quot; in VLOOKUP and in a plain = comparison, even though TRIM leaves the character in place. It breaks a lookup when it is an extra space, for example a trailing one: &quot;Initech&quot; + CHAR(160) will not match &quot;Initech&quot;, and TRIM will not fix it. So do not use =A2=&quot;John Smith&quot; to prove a cell is clean; check LEN or CODE as shown above.</p>
 <h2>When something is not a space at all</h2>
 <p>Other invisible characters exist, such as zero-width spaces (code 8203). CODE shows them, and you can remove one with SUBSTITUTE(A2,CHAR(8203),&quot;&quot;). If the code you find is not one of the above, search for that code number and substitute it the same way.</p>
-<h2>When an add-on or script pack helps</h2>
-<p>Disclosure: Snakbacks, the publisher of this site, sells a paid script pack and makes two free add-ons for Google Sheets.</p>
-<p>Everything above works with formulas alone. If you clean data like this often, the Data Cleanup Kit for Google Sheets (US$15, no add-on install): <a href="https://snakback.gumroad.com/l/data-cleanup-kit">snakback.gumroad.com/l/data-cleanup-kit</a> includes a ready-made clean-text tab that trims including non-breaking spaces and builds a match key, so you paste data in and read clean values out.</p>
-<p>Our free add-on Fuzzy Match is now on the Google Workspace Marketplace: <a href="https://workspace.google.com/marketplace/app/fuzzy_match_fuzzy_vlookup_for_google_she/250583114112">Fuzzy Match on the Marketplace</a>. Duplicate Remover is now on the Marketplace too: <a href="https://workspace.google.com/marketplace/app/duplicate_remover_for_google_sheets/396899597509">Duplicate Remover on the Marketplace</a>.</p>
-<p>Snakbacks publishes the Duplicate Remover and Fuzzy Match add-ons.</p>
-<aside class="callout" aria-label="Free add-on"><img src="/assets/fuzzy-icon-128.png" alt="" width="44" height="44" loading="lazy"><div>
-<p><span class="t">Fuzzy Match</span> <span class="tag">Free add-on</span></p>
-<p>Match messy text to a clean list despite typos, case, punctuation or word order, with the formulas FUZZYMATCH, FUZZYLOOKUP and FUZZYSCORE.</p>
-<p><a href="/fuzzy-match">About Fuzzy Match</a> &middot; <a href="https://workspace.google.com/marketplace/app/fuzzy_match_fuzzy_vlookup_for_google_she/250583114112">Get it on the Marketplace</a> &middot; <a href="/fuzzy-match-tool">Try it online, free</a></p></div></aside>
+<aside class="callout" aria-label="From Snakbacks"><div>
+<p><span class="t">Data Cleanup Kit</span> <span class="tag amber">US$15 template</span></p>
+<p>If you clean data like this often, it has a ready-made tab that trims text, including non-breaking spaces, and builds a match key. The formulas above do the same job for free.</p>
+<p><a href="https://snakback.gumroad.com/l/data-cleanup-kit">View on Gumroad</a></p>
+<p class="muted small">Snakbacks, which publishes this guide, makes and sells this template.</p></div></aside>
 <div class="related"><h2 style="font-size:1.2rem;margin-top:0">More text cleanup guides</h2><ul class="guide-list"><li><a href="/split-full-name-google-sheets">Split First and Last Name in Google Sheets: 4 Methods</a></li><li><a href="/standardize-company-names-google-sheets">Standardize Company Names in Google Sheets (Clean Key + Mapping Table)</a></li></ul><p><a href="/guides">All guides</a></p></div>
 </article></div>
 </main>
